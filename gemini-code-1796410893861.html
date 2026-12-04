@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saint Peter the Rock Academy — Geometry Chapter 5 Test (Questions 1–32)</title>
+
+    <!-- Classic Editorial Serif Typography & Monospace for Math Input -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- KaTeX for Crisp Mathematical Typesetting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --bg-paper: #fffff8;
+            --bg-paper-alt: #f9f7ee;
+            --bg-card: #fcfaf2;
+            --ink-primary: #111111;
+            --ink-secondary: #3f3f3c;
+            --ink-muted: #6c6b65;
+            --accent-crimson: #991b1b;
+            --accent-slate: #1e3a8a;
+            --accent-forest: #1f5132;
+            --accent-amber: #9a5b13;
+            --hairline: #dcdcd2;
+            --border-strong: #c9c0ad;
+            --font-serif: "EB Garamond", "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+            --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            font-size: 17px;
+            scroll-behavior: smooth;
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-serif);
+            line-height: 1.62;
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            overflow-x: hidden;
+        }
+
+        .tufte-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2.25rem 1.75rem 5rem 1.75rem;
+        }
+
+        /* Header */
+        header.doc-header {
+            border-bottom: 1.5px solid var(--ink-primary);
+            padding-bottom: 1.35rem;
+            margin-bottom: 2rem;
+        }
+
+        .institution-kicker {
+            font-size: 0.78rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--accent-slate);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        h1.doc-title {
+            font-weight: 500;
+            font-size: 2.15rem;
+            line-height: 1.18;
+            margin: 0 0 0.35rem 0;
+        }
+
+        .doc-subtitle {
+            font-style: italic;
+            font-size: 1.02rem;
+            color: var(--ink-secondary);
+            margin: 0 0 1.1rem 0;
+        }
+
+        .student-meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: baseline;
+            justify-content: space-between;
+            font-size: 0.94rem;
+            color: var(--ink-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .meta-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            align-items: baseline;
+        }
+
+        .meta-field {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+
+        .meta-field label {
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .tufte-line-input {
+            font-family: var(--font-serif);
+            font-size: 0.96rem;
+            color: var(--ink-primary);
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #777770;
+            padding: 0.1rem 0.25rem;
+            outline: none;
+            min-width: 140px;
+        }
+
+        .tufte-line-input:focus {
+            border-bottom: 1.5px solid var(--accent-slate);
+        }
+
+        .progress-block { margin-top: 0.5rem; }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .progress-count {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: var(--accent-forest);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 5px;
+            background: var(--hairline);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-forest);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* Sections & Figures */
+        .test-section {
+            margin-bottom: 2.75rem;
+        }
+
+        .section-heading-box {
+            border-bottom: 1px solid var(--hairline);
+            padding-bottom: 0.45rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-numeral {
+            font-size: 0.75rem;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--accent-crimson);
+            font-weight: 600;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.32rem;
+            font-weight: 500;
+            margin: 0.1rem 0 0.2rem 0;
+        }
+
+        .section-directions {
+            font-size: 0.96rem;
+            font-style: italic;
+            color: var(--ink-secondary);
+            margin: 0;
+        }
+
+        .figure-box {
+            margin: 0.75rem 0 1.25rem 0;
+            padding: 0.9rem 1.1rem;
+            border: 1px solid var(--hairline);
+            background: #fdfdf8;
+            border-radius: 4px;
+            max-width: 400px;
+        }
+
+        /* Problems */
+        .problem-row {
+            padding: 1.05rem 0;
+            border-bottom: 1px solid rgba(220, 220, 210, 0.75);
+        }
+
+        .problem-row:last-child { border-bottom: none; }
+
+        .problem-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .problem-prompt {
+            display: flex;
+            align-items: baseline;
+            gap: 0.55rem;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .problem-num {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--accent-crimson);
+            min-width: 2rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .problem-row.is-completed .problem-num { color: var(--accent-forest); }
+        .problem-row.is-revealed .problem-num { color: var(--accent-amber); }
+
+        .problem-text { font-size: 1.04rem; }
+
+        .status-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.1rem 0.48rem;
+            border-radius: 999px;
+            display: none;
+        }
+
+        .status-badge.solved {
+            display: inline-block;
+            background: rgba(31, 81, 50, 0.09);
+            color: var(--accent-forest);
+            border: 1px solid rgba(31, 81, 50, 0.3);
+        }
+
+        .status-badge.revealed {
+            display: inline-block;
+            background: rgba(154, 91, 19, 0.09);
+            color: var(--accent-amber);
+            border: 1px solid rgba(154, 91, 19, 0.3);
+        }
+
+        .problem-reset-btn {
+            display: none;
+            font-family: var(--font-serif);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+
+        .problem-reset-btn.visible { display: inline-block; }
+        .problem-reset-btn:hover { color: var(--accent-crimson); }
+
+        /* Inputs & Controls */
+        .answer-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-left: 2.55rem;
+            flex-wrap: wrap;
+        }
+
+        .multi-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem 0.9rem;
+            flex: 1;
+        }
+
+        .sub-field {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+
+        .sub-field label {
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+            white-space: nowrap;
+        }
+
+        .math-input {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            padding: 0.38rem 0.6rem;
+            border: 1px solid var(--border-strong);
+            border-radius: 4px;
+            background: #ffffff;
+            color: var(--ink-primary);
+            min-width: 145px;
+        }
+
+        .math-input:focus {
+            outline: none;
+            border-color: var(--accent-slate);
+        }
+
+        .problem-row.is-completed .math-input {
+            border-color: rgba(31, 81, 50, 0.45);
+            background: #fbfefb;
+        }
+
+        .choice-row {
+            display: inline-flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .choice-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.32rem 0.75rem;
+            border: 1px solid var(--border-strong);
+            border-radius: 4px;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 0.94rem;
+        }
+
+        .choice-pill input { accent-color: var(--accent-slate); margin: 0; }
+
+        .tufte-btn {
+            font-family: var(--font-serif);
+            font-size: 0.88rem;
+            color: var(--accent-crimson);
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            padding: 0.34rem 0.85rem;
+            cursor: pointer;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .tufte-btn:hover:not(:disabled) {
+            border-color: var(--accent-crimson);
+            background: rgba(153, 27, 27, 0.04);
+        }
+
+        .tufte-btn:disabled {
+            color: var(--ink-muted);
+            border-color: var(--hairline);
+            cursor: default;
+        }
+
+        .tufte-btn-subtle {
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+            background: transparent;
+            border: 1px solid var(--hairline);
+            padding: 0.28rem 0.68rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .tufte-btn-subtle:hover {
+            border-color: var(--accent-slate);
+            color: var(--accent-slate);
+        }
+
+        .paper-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            width: 100%;
+            padding: 0.55rem 0.85rem;
+            background: var(--bg-paper-alt);
+            border: 1px dashed var(--border-strong);
+            border-radius: 4px;
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+        }
+
+        .paper-card.done {
+            background: rgba(31, 81, 50, 0.05);
+            border-style: solid;
+            border-color: rgba(31, 81, 50, 0.35);
+            color: var(--accent-forest);
+        }
+
+        .feedback-msg {
+            margin-left: 2.55rem;
+            margin-top: 0.3rem;
+            font-size: 0.86rem;
+            min-height: 1.1em;
+        }
+
+        .feedback-msg.correct { color: var(--accent-forest); font-weight: 500; }
+        .feedback-msg.incorrect { color: var(--accent-crimson); }
+        .feedback-msg.revealed { color: var(--accent-amber); font-weight: 500; }
+
+        /* Grade Token & Google Form */
+        .grade-section {
+            margin-top: 2.5rem;
+            padding-top: 1.75rem;
+            border-top: 1.5px solid var(--ink-primary);
+        }
+
+        .token-panel {
+            margin-top: 0.85rem;
+            padding: 1.1rem 1.25rem;
+            border: 1px solid var(--hairline);
+            background: var(--bg-card);
+            border-radius: 4px;
+        }
+
+        .token-box {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            line-height: 1.45;
+            background: var(--bg-paper);
+            border: 1px solid var(--hairline);
+            padding: 0.6rem 0.75rem;
+            word-break: break-all;
+            user-select: all;
+            margin: 0.65rem 0;
+            border-radius: 3px;
+        }
+
+        .copy-ok {
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--accent-forest);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .copy-ok.show { opacity: 1; }
+
+        .form-card-module {
+            margin-top: 2rem;
+            background: #fdfdfd;
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            padding: 24px;
+        }
+
+        .form-card-module iframe {
+            width: 100%;
+            height: 375px;
+            border: none;
+            display: block;
+        }
+
+        .tufte-footer {
+            margin-top: 2.25rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid var(--hairline);
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* =========================================================================
+           CONFETTI CANVAS + FLOATING WOODLAND ANIMALS CELEBRATION LAYER
+           ========================================================================= */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 940;
+        }
+
+        .animal-celebration-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 950;
+        }
+
+        .floating-animal {
+            position: absolute;
+            bottom: -95px;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: animalFloatRise var(--rise-duration, 4.4s) cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+        }
+
+        .floating-animal-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: animalSway var(--sway-duration, 2.1s) ease-in-out infinite alternate;
+        }
+
+        .floating-animal-tag {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 600;
+            font-size: 0.78rem;
+            color: var(--accent-forest);
+            background: rgba(255, 255, 248, 0.94);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 0.08rem 0.55rem;
+            margin-top: 0.15rem;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        @keyframes animalFloatRise {
+            0%   { transform: translateY(0) scale(0.78); opacity: 0; }
+            12%  { opacity: 0.98; transform: translateY(-12vh) scale(1); }
+            84%  { opacity: 0.96; }
+            100% { transform: translateY(-115vh) scale(0.95); opacity: 0; }
+        }
+
+        @keyframes animalSway {
+            0%   { transform: translateX(calc(var(--sway-amp, 20px) * -1)) rotate(calc(var(--tilt-deg, 6deg) * -1)); }
+            100% { transform: translateX(var(--sway-amp, 20px)) rotate(var(--tilt-deg, 6deg)); }
+        }
+
+        @media (max-width: 720px) {
+            .answer-controls, .feedback-msg { margin-left: 0; }
+            .form-card-module { padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+<div class="animal-celebration-layer" id="animalCelebrationLayer" aria-hidden="true"></div>
+
+<div class="tufte-wrapper">
+    <header class="doc-header">
+        <div class="institution-kicker">Saint Peter the Rock Academy &mdash; Geometry</div>
+        <h1 class="doc-title">Chapter 5 Test (Questions 1&ndash;32)</h1>
+        <p class="doc-subtitle">Independent Assessment Module &middot; Perimeter, Area, Circles, Pythagorean Theorem, Special Right Triangles, Coordinate Proofs, and Geometric Probability.</p>
+
+        <div class="student-meta-bar">
+            <div class="meta-inputs">
+                <div class="meta-field">
+                    <label for="student-first-name">First Name:</label>
+                    <input type="text" id="student-first-name" class="tufte-line-input" placeholder="First name" autocomplete="given-name" />
+                </div>
+                <div class="meta-field">
+                    <label for="student-last-name">Last Name:</label>
+                    <input type="text" id="student-last-name" class="tufte-line-input" placeholder="Last name" autocomplete="family-name" />
+                </div>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+                <button type="button" class="tufte-btn-subtle" id="celebrate-test-btn">Celebrate!</button>
+                <span id="save-status-text" style="font-size:0.82rem; color:var(--ink-muted);">Auto-saved locally</span>
+            </div>
+        </div>
+
+        <div class="progress-block" aria-live="polite">
+            <div class="progress-meta">
+                <span>Test Progress</span>
+                <span class="progress-count" id="progress-label">0 / 32 Completed</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </header>
+
+    <main id="test-container" aria-label="Chapter 5 Test Questions"></main>
+
+    <!-- Grade Token & Embedded Google Form -->
+    <section class="grade-section">
+        <h2 style="font-weight:500; font-size:1.35rem; margin:0 0 0.35rem 0;">Assignment Summary &amp; Grade Token</h2>
+        <div class="token-panel">
+            <div id="token-summary-text" style="font-size:0.94rem;"></div>
+            <div class="token-box" id="token-string-box">MATH-GRADE::...</div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
+                <button type="button" class="tufte-btn" id="copy-token-btn">Copy Grade Token</button>
+                <button type="button" class="tufte-btn-subtle" id="celebrate-bottom-btn">Launch Celebration</button>
+                <span class="copy-ok" id="copy-confirm-msg">Copied to clipboard!</span>
+            </div>
+        </div>
+
+        <div class="form-card-module">
+            <h3 style="margin:0 0 4px 0; font-size:1.25rem; font-weight:500;">Homework Grade Token Submission</h3>
+            <p style="margin:0 0 14px 0; font-style:italic; color:var(--ink-secondary); font-size:0.94rem;">Paste your generated grade token below to log your Chapter 5 Test credit.</p>
+            <iframe
+                src="https://docs.google.com/forms/d/e/1FAIpQLSc0W7fmAdq4aqdj7EnpHUwUtPaEytTZEi2zrik5QBsSMHIIvw/viewform?embedded=true"
+                width="640"
+                height="375"
+                frameborder="0"
+                marginheight="0"
+                marginwidth="0"
+                title="Homework Grade Token Form">
+                Loading…
+            </iframe>
+        </div>
+    </section>
+
+    <footer class="tufte-footer">
+        <span>Saint Peter the Rock Academy &middot; Geometry Chapter 5 Test (Questions 1&ndash;32)</span>
+        <div>
+            <button type="button" class="tufte-btn-subtle" id="reset-all-btn">Reset all progress</button>
+            <span id="reset-confirm-inline" style="display:none; margin-left:0.5rem; color:var(--accent-crimson);">
+                Clear all 32 questions?
+                <button type="button" class="tufte-btn-subtle" id="confirm-reset-yes" style="color:var(--accent-crimson); border-color:var(--accent-crimson);">Yes</button>
+                <button type="button" class="tufte-btn-subtle" id="confirm-reset-no">Cancel</button>
+            </span>
+        </div>
+    </footer>
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    const ASSIGNMENT_TITLE = "Geometry - Chapter 5 Test (Questions 1-32)";
+    const STORAGE_KEY = "spr_geo_ch5_test_q1_32_v4";
+    const MAX_ATTEMPTS = 2;
+    const moduleStartTime = Date.now();
+
+    /* =========================================================================
+       1. CONFETTI & WOODLAND ANIMALS CELEBRATION ENGINE ("Good job!")
+       ========================================================================= */
+    const WOODLAND_ANIMALS = [
+        {
+            name: "Fox",
+            svg: `<svg viewBox="0 0 64 64" width="52" height="52"><polygon points="14,24 20,8 30,20" fill="#c85a17" stroke="#111" stroke-width="1.5"/><polygon points="50,24 44,8 34,20" fill="#c85a17" stroke="#111" stroke-width="1.5"/><polygon points="18,22 21,12 27,20" fill="#fffff8"/><polygon points="46,22 43,12 37,20" fill="#fffff8"/><path d="M12,34 Q12,18 32,18 Q52,18 52,34 Q52,48 32,54 Q12,48 12,34 Z" fill="#d96b27" stroke="#111" stroke-width="1.6"/><path d="M12,34 Q22,38 32,54 Q16,49 12,34 Z" fill="#fffff8" stroke="#111" stroke-width="1.2"/><path d="M52,34 Q42,38 32,54 Q48,49 52,34 Z" fill="#fffff8" stroke="#111" stroke-width="1.2"/><circle cx="24" cy="33" r="2.3" fill="#111"/><circle cx="40" cy="33" r="2.3" fill="#111"/><circle cx="32" cy="44" r="3" fill="#111"/></svg>`
+        },
+        {
+            name: "Owl",
+            svg: `<svg viewBox="0 0 64 64" width="52" height="52"><ellipse cx="32" cy="36" rx="19" ry="22" fill="#7c6f64" stroke="#111" stroke-width="1.6"/><polygon points="16,20 14,10 24,17" fill="#7c6f64" stroke="#111" stroke-width="1.5"/><polygon points="48,20 50,10 40,17" fill="#7c6f64" stroke="#111" stroke-width="1.5"/><ellipse cx="32" cy="42" rx="12" ry="13" fill="#f8f7ee" stroke="#111" stroke-width="1.2"/><circle cx="25" cy="28" r="6.5" fill="#fffff8" stroke="#111" stroke-width="1.4"/><circle cx="39" cy="28" r="6.5" fill="#fffff8" stroke="#111" stroke-width="1.4"/><circle cx="25" cy="28" r="2.6" fill="#111"/><circle cx="39" cy="28" r="2.6" fill="#111"/><polygon points="29,33 35,33 32,39" fill="#d49a2a" stroke="#111" stroke-width="1.2"/></svg>`
+        },
+        {
+            name: "Rabbit",
+            svg: `<svg viewBox="0 0 64 64" width="52" height="52"><ellipse cx="24" cy="17" rx="4.5" ry="13" transform="rotate(-8 24 17)" fill="#f4f1ea" stroke="#111" stroke-width="1.5"/><ellipse cx="40" cy="17" rx="4.5" ry="13" transform="rotate(8 40 17)" fill="#f4f1ea" stroke="#111" stroke-width="1.5"/><ellipse cx="24" cy="17" rx="2" ry="9" transform="rotate(-8 24 17)" fill="#e6b8b8"/><ellipse cx="40" cy="17" rx="2" ry="9" transform="rotate(8 40 17)" fill="#e6b8b8"/><ellipse cx="32" cy="40" rx="17" ry="15" fill="#f4f1ea" stroke="#111" stroke-width="1.6"/><circle cx="25" cy="37" r="2.2" fill="#111"/><circle cx="39" cy="37" r="2.2" fill="#111"/><ellipse cx="32" cy="42" rx="2.6" ry="1.8" fill="#c97a7a" stroke="#111" stroke-width="1"/><path d="M28,46 Q32,49 36,46" fill="none" stroke="#111" stroke-width="1.3" stroke-linecap="round"/></svg>`
+        },
+        {
+            name: "Hedgehog",
+            svg: `<svg viewBox="0 0 64 64" width="52" height="52"><path d="M12,42 Q12,16 32,16 Q52,16 52,42 Z" fill="#6b5344" stroke="#111" stroke-width="1.6"/><path d="M18,44 Q18,27 32,27 Q46,27 46,44 Q46,52 32,52 Q18,52 18,44 Z" fill="#efe6d5" stroke="#111" stroke-width="1.5"/><circle cx="26" cy="38" r="2.1" fill="#111"/><circle cx="38" cy="38" r="2.1" fill="#111"/><circle cx="32" cy="44" r="2.8" fill="#111"/></svg>`
+        },
+        {
+            name: "Bear",
+            svg: `<svg viewBox="0 0 64 64" width="52" height="52"><circle cx="17" cy="21" r="6.5" fill="#8c6239" stroke="#111" stroke-width="1.5"/><circle cx="47" cy="21" r="6.5" fill="#8c6239" stroke="#111" stroke-width="1.5"/><circle cx="32" cy="36" r="18" fill="#8c6239" stroke="#111" stroke-width="1.6"/><ellipse cx="32" cy="41" rx="8.5" ry="6.5" fill="#e8dcc8" stroke="#111" stroke-width="1.2"/><circle cx="25" cy="32" r="2.2" fill="#111"/><circle cx="39" cy="32" r="2.2" fill="#111"/><ellipse cx="32" cy="39" rx="3" ry="2.1" fill="#111"/></svg>`
+        },
+        {
+            name: "Turtle",
+            svg: `<svg viewBox="0 0 64 64" width="52" height="52"><ellipse cx="32" cy="36" rx="18" ry="15" fill="#4f7942" stroke="#111" stroke-width="1.6"/><polygon points="32,24 41,30 41,41 32,47 23,41 23,30" fill="none" stroke="#1e3f20" stroke-width="1.3"/><circle cx="32" cy="17" r="6" fill="#8fbc8f" stroke="#111" stroke-width="1.5"/><circle cx="29.8" cy="15.5" r="1.4" fill="#111"/><circle cx="34.2" cy="15.5" r="1.4" fill="#111"/></svg>`
+        }
+    ];
+
+    const ENCOURAGEMENTS = ["Good job!", "Great work!", "Good job!", "Well done!", "Keep it up!", "Good job!"];
+
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiRaf = null;
+
+    function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti(count) {
+        resizeConfetti();
+        const colors = ["#991b1b", "#1e3a8a", "#1f5132", "#d97706", "#ca8a04", "#0284c7", "#be185d"];
+        for (let i = 0; i < count; i++) {
+            confettiPieces.push({
+                x: Math.random() * confettiCanvas.width,
+                y: -15 - Math.random() * 80,
+                w: 6 + Math.random() * 6,
+                h: 4 + Math.random() * 4,
+                vx: (Math.random() - 0.5) * 4.5,
+                vy: 2.2 + Math.random() * 4.2,
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.22,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                alpha: 1
+            });
+        }
+        if (!confettiRaf) animateConfetti();
+    }
+
+    function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        for (let i = confettiPieces.length - 1; i >= 0; i--) {
+            const p = confettiPieces[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.06;
+            p.rot += p.vRot;
+            if (p.y > confettiCanvas.height * 0.8) p.alpha -= 0.025;
+
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.alpha);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rot);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            confettiCtx.restore();
+
+            if (p.alpha <= 0 || p.y > confettiCanvas.height + 30) {
+                confettiPieces.splice(i, 1);
+            }
+        }
+        if (confettiPieces.length > 0) {
+            confettiRaf = requestAnimationFrame(animateConfetti);
+        } else {
+            confettiRaf = null;
+        }
+    }
+
+    function launchWoodlandCelebration(isGrand) {
+        const layer = document.getElementById("animalCelebrationLayer");
+        const animalCount = isGrand ? 12 : 4;
+        const confettiCount = isGrand ? 120 : 42;
+        launchConfetti(confettiCount);
+
+        for (let i = 0; i < animalCount; i++) {
+            const animal = WOODLAND_ANIMALS[(i + Math.floor(Math.random() * WOODLAND_ANIMALS.length)) % WOODLAND_ANIMALS.length];
+            const msg = isGrand && i === Math.floor(animalCount / 2)
+                ? "Good job! Test Complete!"
+                : ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "floating-animal";
+            const leftPct = 6 + ((i + 0.5) / animalCount) * 86 + (Math.random() * 6 - 3);
+            const delaySec = i * 0.14 + Math.random() * 0.15;
+            const riseSec = (isGrand ? 4.8 : 3.9) + Math.random() * 0.9;
+
+            wrapper.style.left = `${Math.max(4, Math.min(90, leftPct))}%`;
+            wrapper.style.animationDelay = `${delaySec.toFixed(2)}s`;
+            wrapper.style.setProperty("--rise-duration", `${riseSec.toFixed(2)}s`);
+            wrapper.style.setProperty("--sway-duration", `${(1.8 + Math.random() * 0.8).toFixed(2)}s`);
+            wrapper.style.setProperty("--sway-amp", `${14 + Math.round(Math.random() * 16)}px`);
+            wrapper.style.setProperty("--tilt-deg", `${4 + Math.round(Math.random() * 5)}deg`);
+
+            wrapper.innerHTML = `
+                <div class="floating-animal-inner">
+                    ${animal.svg}
+                    <span class="floating-animal-tag">${msg}</span>
+                </div>
+            `;
+            layer.appendChild(wrapper);
+            setTimeout(() => { if (wrapper.parentNode) wrapper.parentNode.removeChild(wrapper); }, Math.ceil((delaySec + riseSec + 0.3) * 1000));
+        }
+    }
+
+    /* =========================================================================
+       2. CHAPTER 5 TEST SECTIONS & ALL 32 QUESTIONS (ACCEPTS pi OR 3.14)
+       ========================================================================= */
+    const SECTIONS = [
+        {
+            id: "sec-1-4",
+            numeral: "Exercises 1–4",
+            title: "Perimeters and Areas of Composite Polygons",
+            directions: "Use the labeled figure below to find the indicated perimeters and areas.",
+            figureHtml: `
+                <!-- Exact textbook scale (10 px = 1 cm):
+                     A = (46, 120), B = (46, 80)   -> AB = 4 cm (40 px)
+                     G = (166, 120), F = (166, 80) -> AG = BF = 12 cm (120 px)
+                     C = (166, 30)                 -> CF = 5 cm (50 px), BC = 13 cm (130 px)
+                     D = (226, 30), E = (226, 120) -> CD = GE = 6 cm (60 px), DE = 9 cm (90 px) -->
+                <svg viewBox="0 0 265 148" width="100%" aria-label="Composite polygon ABCDE with AB = 4 cm, BC = 13 cm, CF = 5 cm, and GE = 6 cm">
+                    <polygon points="46,120 46,80 166,30 226,30 226,120" fill="rgba(30,58,138,0.06)" stroke="#1e3a8a" stroke-width="1.8" />
+                    <line x1="166" y1="30" x2="166" y2="120" stroke="#1e3a8a" stroke-width="1.4" />
+                    <line x1="46" y1="80" x2="166" y2="80" stroke="#1e3a8a" stroke-width="1.4" />
+                    <polyline points="46,111 55,111 55,120" fill="none" stroke="#111" stroke-width="1.1" />
+                    <polyline points="157,80 157,71 166,71" fill="none" stroke="#111" stroke-width="1.1" />
+                    <polyline points="217,120 217,111 226,111" fill="none" stroke="#111" stroke-width="1.1" />
+                    <text x="46" y="135" font-family="Georgia,serif" font-size="12" font-style="italic" text-anchor="middle">A</text>
+                    <text x="34" y="82" font-family="Georgia,serif" font-size="12" font-style="italic">B</text>
+                    <text x="166" y="22" font-family="Georgia,serif" font-size="12" font-style="italic" text-anchor="middle">C</text>
+                    <text x="226" y="22" font-family="Georgia,serif" font-size="12" font-style="italic" text-anchor="middle">D</text>
+                    <text x="226" y="135" font-family="Georgia,serif" font-size="12" font-style="italic" text-anchor="middle">E</text>
+                    <text x="172" y="85" font-family="Georgia,serif" font-size="12" font-style="italic">F</text>
+                    <text x="166" y="135" font-family="Georgia,serif" font-size="12" font-style="italic" text-anchor="middle">G</text>
+                    <text x="40" y="104" font-family="Georgia,serif" font-size="11.5" text-anchor="end">4 cm</text>
+                    <text x="98" y="48" font-family="Georgia,serif" font-size="11.5" text-anchor="end">13 cm</text>
+                    <text x="172" y="59" font-family="Georgia,serif" font-size="11.5">5 cm</text>
+                    <text x="196" y="135" font-family="Georgia,serif" font-size="11.5" text-anchor="middle">6 cm</text>
+                </svg>
+            `,
+            problems: [
+                { id: "q1", num: 1, prompt: "the perimeter of pentagon $ABCDE$ (in cm)", type: "num", ans: 50, tol: 0.05 },
+                { id: "q2", num: 2, prompt: "the perimeter of hexagon $ABFCDE$ (in cm)", type: "num", ans: 54, tol: 0.05 },
+                { id: "q3", num: 3, prompt: "the area of rectangle $CDEG$ (in $\\text{cm}^2$)", type: "num", ans: 54, tol: 0.05 },
+                { id: "q4", num: 4, prompt: "the area of hexagon $ABFCDE$ (in $\\text{cm}^2$)", type: "num", ans: 102, tol: 0.05 }
+            ]
+        },
+        {
+            id: "sec-5-7",
+            numeral: "Exercises 5–7",
+            title: "Area of Polygons",
+            directions: "Find the area of the given figure.",
+            problems: [
+                { id: "q5", num: 5, prompt: "a triangle with a base of $9$ and height of $15$", type: "num", ans: 67.5, tol: 0.05 },
+                { id: "q6", num: 6, prompt: "a parallelogram with a height of $8$ and base of $12$", type: "num", ans: 96, tol: 0.05 },
+                { id: "q7", num: 7, prompt: "a trapezoid with bases of $5$ and $9$ and a height of $7$", type: "num", ans: 49, tol: 0.05 }
+            ]
+        },
+        {
+            id: "sec-8-12",
+            numeral: "Exercises 8–12",
+            title: "Circumference and Area of Circles",
+            directions: "Find the circumference and area of each circle. Use $3.14$ or $\\pi$ (type <code>pi</code>).",
+            problems: [
+                { id: "q8", num: 8, prompt: "$r = 8$", type: "multi", fields: [
+                    { id: "c", label: "C =", ans: 50.24, ansPi: 16 * Math.PI, tol: 0.1 },
+                    { id: "a", label: "A =", ans: 200.96, ansPi: 64 * Math.PI, tol: 0.2 }
+                ]},
+                { id: "q9", num: 9, prompt: "$r = 26$", type: "multi", fields: [
+                    { id: "c", label: "C =", ans: 163.28, ansPi: 52 * Math.PI, tol: 0.1 },
+                    { id: "a", label: "A =", ans: 2122.64, ansPi: 676 * Math.PI, tol: 0.5 }
+                ]},
+                { id: "q10", num: 10, prompt: "$d = 30$", type: "multi", fields: [
+                    { id: "c", label: "C =", ans: 94.2, ansPi: 30 * Math.PI, tol: 0.1 },
+                    { id: "a", label: "A =", ans: 706.5, ansPi: 225 * Math.PI, tol: 0.3 }
+                ]},
+                { id: "q11", num: 11, prompt: "$d = 42$", type: "multi", fields: [
+                    { id: "c", label: "C =", ans: 131.88, ansPi: 42 * Math.PI, tol: 0.1 },
+                    { id: "a", label: "A =", ans: 1384.74, ansPi: 441 * Math.PI, tol: 0.5 }
+                ]},
+                {
+                    id: "q12",
+                    num: 12,
+                    prompt: "CONSUMER ECONOMICS: Which is the better deal: a $12$-inch round pizza that costs $\\$8$ or a $12$-inch square pizza that costs $\\$8$?",
+                    type: "choice",
+                    options: [
+                        { value: "round", label: "12-inch round pizza" },
+                        { value: "square", label: "12-inch square pizza" }
+                    ],
+                    ans: "square"
+                }
+            ]
+        },
+        {
+            id: "sec-13",
+            numeral: "Exercise 13",
+            title: "Area of a Shaded Region",
+            directions: "Find the area of the shaded region. Use $3.14$ or $\\pi$ (type <code>pi</code>).",
+            figureHtml: `
+                <svg viewBox="0 0 260 135" width="100%" aria-label="Shaded 24 by 12 rectangle with an unshaded circle of diameter 12">
+                    <rect x="30" y="18" width="180" height="90" fill="rgba(30,58,138,0.22)" stroke="#1e3a8a" stroke-width="1.8" />
+                    <circle cx="165" cy="63" r="45" fill="#fffff8" stroke="#1e3a8a" stroke-width="1.6" />
+                    <text x="120" y="124" font-family="Georgia,serif" font-size="13" text-anchor="middle">24</text>
+                    <text x="218" y="68" font-family="Georgia,serif" font-size="13">12</text>
+                </svg>
+            `,
+            problems: [
+                { id: "q13", num: 13, prompt: "Find the area of the shaded region (in $\\text{units}^2$).", type: "num", ans: 174.96, ansPi: 288 - 36 * Math.PI, tol: 0.15 }
+            ]
+        },
+        {
+            id: "sec-14-17",
+            numeral: "Exercises 14–17",
+            title: "Pythagorean Theorem",
+            directions: "Two side lengths of a right triangle are given. Find the missing side. Leave your answers in radical form (e.g., <code>4*sqrt(7)</code>).",
+            problems: [
+                { id: "q14", num: 14, prompt: "$a = 7,\\; b = 24,\\; c = \\underline{\\quad}$", type: "num", ans: 25, tol: 0.01 },
+                { id: "q15", num: 15, prompt: "$a = 10,\\; b = \\underline{\\quad},\\; c = 26$", type: "num", ans: 24, tol: 0.01 },
+                { id: "q16", num: 16, prompt: "$a = \\underline{\\quad},\\; b = 12,\\; c = 16$", type: "num", ans: 4 * Math.sqrt(7), tol: 0.02 },
+                { id: "q17", num: 17, prompt: "$a = 6,\\; b = 6,\\; c = \\underline{\\quad}$", type: "num", ans: 6 * Math.sqrt(2), tol: 0.02 }
+            ]
+        },
+        {
+            id: "sec-18-21",
+            numeral: "Exercises 18–21",
+            title: "Special Right Triangles",
+            directions: "Find the indicated side lengths. Leave your answers in radical form.",
+            problems: [
+                { id: "q18", num: 18, prompt: "The hypotenuse of a $45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ$ triangle is $80$. Find the lengths of the legs.", type: "num", ans: 40 * Math.sqrt(2), tol: 0.03 },
+                { id: "q19", num: 19, prompt: "The length of each leg of a $45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ$ triangle is $28$. Find the hypotenuse.", type: "num", ans: 28 * Math.sqrt(2), tol: 0.03 },
+                { id: "q20", num: 20, prompt: "The longer leg of a $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$ triangle is $15$. Find the lengths of the shorter leg and the hypotenuse.", type: "multi", fields: [{ id: "s", label: "Shorter leg =", ans: 5 * Math.sqrt(3), tol: 0.03 }, { id: "h", label: "Hypotenuse =", ans: 10 * Math.sqrt(3), tol: 0.03 }] },
+                { id: "q21", num: 21, prompt: "The hypotenuse of a $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$ triangle is $24$. Find the lengths of the shorter leg and the longer leg.", type: "multi", fields: [{ id: "s", label: "Shorter leg =", ans: 12, tol: 0.02 }, { id: "l", label: "Longer leg =", ans: 12 * Math.sqrt(3), tol: 0.03 }] }
+            ]
+        },
+        {
+            id: "sec-22-25",
+            numeral: "Exercises 22–25",
+            title: "Distance Formula",
+            directions: "Find the distance between each pair of points. Leave your answers in radical form.",
+            problems: [
+                { id: "q22", num: 22, prompt: "$(-3, -5)$ and $(3, 3)$", type: "num", ans: 10, tol: 0.01 },
+                { id: "q23", num: 23, prompt: "$(2, 3)$ and $(5, 7)$", type: "num", ans: 5, tol: 0.01 },
+                { id: "q24", num: 24, prompt: "$(0, 0)$ and $(-1, -3)$", type: "num", ans: Math.sqrt(10), tol: 0.02 },
+                { id: "q25", num: 25, prompt: "$(-6, 3)$ and $(4, 9)$", type: "num", ans: 2 * Math.sqrt(34), tol: 0.03 }
+            ]
+        },
+        {
+            id: "sec-26-30",
+            numeral: "Exercises 26–30",
+            title: "Coordinate Proof: Trapezoid Midsegment Theorem",
+            directions: "Prove the Trapezoid Midsegment Theorem by using coordinate geometry.",
+            figureHtml: `
+                <svg viewBox="0 0 280 140" width="100%" aria-label="Trapezoid JKLM on the coordinate plane with midsegment CD">
+                    <line x1="25" y1="115" x2="260" y2="115" stroke="#6c6b65" stroke-width="1.2" />
+                    <line x1="45" y1="130" x2="45" y2="12" stroke="#6c6b65" stroke-width="1.2" />
+                    <text x="263" y="118" font-family="Georgia,serif" font-size="11" font-style="italic">x</text>
+                    <text x="42" y="10" font-family="Georgia,serif" font-size="11" font-style="italic">y</text>
+                    <polygon points="45,115 80,35 190,35 235,115" fill="rgba(153,27,27,0.06)" stroke="#991b1b" stroke-width="1.7" />
+                    <line x1="62.5" y1="75" x2="212.5" y2="75" stroke="#1e3a8a" stroke-width="1.5" stroke-dasharray="4,3" />
+                    <text x="34" y="128" font-family="Georgia,serif" font-size="11.5" font-style="italic">J</text>
+                    <text x="72" y="29" font-family="Georgia,serif" font-size="11.5" font-style="italic">K</text>
+                    <text x="194" y="29" font-family="Georgia,serif" font-size="11.5" font-style="italic">L</text>
+                    <text x="239" y="128" font-family="Georgia,serif" font-size="11.5" font-style="italic">M</text>
+                    <text x="49" y="78" font-family="Georgia,serif" font-size="11.5" font-style="italic" fill="#1e3a8a">C</text>
+                    <text x="218" y="78" font-family="Georgia,serif" font-size="11.5" font-style="italic" fill="#1e3a8a">D</text>
+                </svg>
+            `,
+            problems: [
+                {
+                    id: "q26",
+                    num: 26,
+                    prompt: "Trapezoid $JKLM$ above has vertices at $J(0, 0)$, $K(2p, 2q)$, $L(2r, \\underline{\\quad})$, and $M(2s, \\underline{\\quad})$. Enter the two missing $y$-coordinates.",
+                    type: "multi",
+                    fields: [
+                        { id: "ly", label: "L y-coord =", isText: true, accepted: ["2q"] },
+                        { id: "my", label: "M y-coord =", ans: 0, tol: 0.001 }
+                    ]
+                },
+                { id: "q27", num: 27, prompt: "Find the coordinates of $C$, the midpoint of $\\overline{JK}$, and $D$, the midpoint of $\\overline{LM}$.", type: "paper", paperLabel: "Write the coordinates of $C$ and $D$ on your paper." },
+                { id: "q28", num: 28, prompt: "Find the lengths of $\\overline{JM}$, $\\overline{KL}$, and $\\overline{CD}$.", type: "paper", paperLabel: "Write the algebraic lengths of $\\overline{JM}$, $\\overline{KL}$, and $\\overline{CD}$ on your paper." },
+                { id: "q29", num: 29, prompt: "Prove that the length of the midsegment is the average of the lengths of the bases.", type: "paper", paperLabel: "Complete the algebraic proof on your paper." },
+                { id: "q30", num: 30, prompt: "Find the common slope of $\\overline{JM}$, $\\overline{KL}$, and $\\overline{CD}$ (and state on paper why this proves $\\overline{CD}$ is parallel to the bases).", type: "num", ans: 0, tol: 0.001 }
+            ]
+        },
+        {
+            id: "sec-31-32",
+            numeral: "Exercises 31–32",
+            title: "Geometric Probability",
+            directions: "Find the probability that a dart tossed randomly onto each figure will land in the shaded area.",
+            figureHtml: `
+                <svg viewBox="0 0 320 140" width="100%" aria-label="Exercise 31 circle with 5 of 8 sectors shaded, and Exercise 32 rectangle with bands 2, 4, 2 and width 6">
+                    <g transform="translate(82, 66)">
+                        <circle cx="0" cy="0" r="46" fill="#fffff8" stroke="#1e3a8a" stroke-width="1.6" />
+                        <path d="M0,0 L46,0 A46,46 0 0,1 32.53,32.53 Z" fill="rgba(30,58,138,0.28)" stroke="#1e3a8a" stroke-width="1.2"/>
+                        <path d="M0,0 L32.53,32.53 A46,46 0 0,1 0,46 Z" fill="rgba(30,58,138,0.28)" stroke="#1e3a8a" stroke-width="1.2"/>
+                        <path d="M0,0 L0,46 A46,46 0 0,1 -32.53,32.53 Z" fill="rgba(30,58,138,0.28)" stroke="#1e3a8a" stroke-width="1.2"/>
+                        <path d="M0,0 L-32.53,32.53 A46,46 0 0,1 -46,0 Z" fill="rgba(30,58,138,0.28)" stroke="#1e3a8a" stroke-width="1.2"/>
+                        <path d="M0,0 L-46,0 A46,46 0 0,1 -32.53,-32.53 Z" fill="rgba(30,58,138,0.28)" stroke="#1e3a8a" stroke-width="1.2"/>
+                        <line x1="-46" y1="0" x2="46" y2="0" stroke="#1e3a8a" stroke-width="1.1"/>
+                        <line x1="0" y1="-46" x2="0" y2="46" stroke="#1e3a8a" stroke-width="1.1"/>
+                        <line x1="-32.53" y1="-32.53" x2="32.53" y2="32.53" stroke="#1e3a8a" stroke-width="1.1"/>
+                        <line x1="-32.53" y1="32.53" x2="32.53" y2="-32.53" stroke="#1e3a8a" stroke-width="1.1"/>
+                    </g>
+                    <text x="82" y="132" font-family="Georgia,serif" font-size="11.5" text-anchor="middle">Ex. 31</text>
+
+                    <g transform="translate(212, 16)">
+                        <rect x="0" y="0" width="72" height="96" fill="#fffff8" stroke="#1e3a8a" stroke-width="1.6"/>
+                        <rect x="0" y="24" width="72" height="48" fill="rgba(30,58,138,0.28)" stroke="#1e3a8a" stroke-width="1.3"/>
+                        <text x="-8" y="16" font-family="Georgia,serif" font-size="11.5" text-anchor="end">2</text>
+                        <text x="-8" y="52" font-family="Georgia,serif" font-size="11.5" text-anchor="end">4</text>
+                        <text x="-8" y="88" font-family="Georgia,serif" font-size="11.5" text-anchor="end">2</text>
+                        <text x="36" y="110" font-family="Georgia,serif" font-size="11.5" text-anchor="middle">6</text>
+                    </g>
+                    <text x="248" y="136" font-family="Georgia,serif" font-size="11.5" text-anchor="middle">Ex. 32</text>
+                </svg>
+            `,
+            problems: [
+                { id: "q31", num: 31, prompt: "Probability of landing in the shaded area (Ex. 31 figure)", type: "num", ans: 0.625, tol: 0.002 },
+                { id: "q32", num: 32, prompt: "Probability of landing in the shaded area (Ex. 32 figure)", type: "num", ans: 0.5, tol: 0.002 }
+            ]
+        }
+    ];
+
+    const ALL_PROBLEMS = SECTIONS.flatMap((s) => s.problems);
+    const TOTAL = ALL_PROBLEMS.length; // 32
+
+    /* =========================================================================
+       3. MATH EXPRESSION EVALUATOR (FRACTIONS, DECIMALS, RADICALS, AND pi)
+       ========================================================================= */
+    function evalMath(raw) {
+        if (typeof raw !== "string") return NaN;
+        let s = raw.trim().toLowerCase();
+        if (!s) return NaN;
+        s = s.replace(/\b(square\s*units?|sq\.?\s*units?|units?\s*\^?\s*2|units?|cm\^2|cm)\b/g, "").trim();
+        s = s.replace(/^[a-z]\s*=\s*/, "").trim();
+        s = s.replace(/\\pi/g, "pi").replace(/π/g, "pi");
+        s = s.replace(/√\s*\(/g, "sqrt(").replace(/√\s*(\d+(?:\.\d+)?)/g, "sqrt($1)");
+        s = s.replace(/[×·]/g, "*").replace(/[÷]/g, "/").replace(/\^/g, "**");
+        s = s.replace(/(\d|\))\s*(sqrt\(|pi\b)/g, "$1*$2");
+        s = s.replace(/\bpi\s*(\d|\(|sqrt\()/g, "pi*$1");
+        s = s.replace(/(\d)\s*\(/g, "$1*(");
+        const check = s.replace(/sqrt|pi/g, "");
+        if (!/^[0-9+\-*/().\s]+$/.test(check)) return NaN;
+        try {
+            const jsExpr = s.replace(/sqrt\(/g, "Math.sqrt(").replace(/\bpi\b/g, "Math.PI");
+            const val = new Function(`"use strict"; return (${jsExpr});`)();
+            return typeof val === "number" && Number.isFinite(val) ? val : NaN;
+        } catch (_) {
+            return NaN;
+        }
+    }
+
+    function matchesTarget(val, ans, tol, ansPi) {
+        if (Math.abs(val - ans) <= tol) return true;
+        if (typeof ansPi === "number" && Math.abs(val - ansPi) <= tol) return true;
+        return false;
+    }
+
+    /* =========================================================================
+       4. STATE, AUTO-SAVE & GRADE TOKEN
+       ========================================================================= */
+    let state = {
+        firstName: "",
+        lastName: "",
+        completed: {},
+        solved: {},
+        revealed: {},
+        attempts: {},
+        inputs: {},
+        grandCelebrated: false
+    };
+
+    let saveTimer;
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) state = { ...state, ...JSON.parse(raw) };
+        } catch (_) {}
+    }
+
+    function saveState() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                document.getElementById("save-status-text").textContent = "Saved " + new Date().toLocaleTimeString();
+            } catch (_) {}
+        }, 300);
+        updateSummaryAndToken();
+    }
+
+    function updateSummaryAndToken() {
+        const first = (state.firstName || "").trim() || "Anonymous";
+        const last = (state.lastName || "").trim() || "Student";
+        const completedCount = Object.keys(state.completed).length;
+        const solvedCount = ALL_PROBLEMS.filter((p) => Boolean(state.solved[p.id])).length;
+        const pct = Math.round((solvedCount / TOTAL) * 100);
+        const sec = Math.max(1, Math.round((Date.now() - moduleStartTime) / 1000));
+
+        document.getElementById("progress-label").textContent = `${completedCount} / ${TOTAL} Completed`;
+        document.getElementById("progress-fill").style.width = `${Math.round((completedCount / TOTAL) * 100)}%`;
+
+        const breakdown = ALL_PROBLEMS.map((p) => {
+            const st = state.solved[p.id] ? "S" : (state.completed[p.id] ? "P" : "F");
+            const att = state.attempts[p.id] || 0;
+            return `Q${p.num}:${st}:att=${att}`;
+        });
+
+        const payload = `${ASSIGNMENT_TITLE}|${last}, ${first}|${solvedCount}/${TOTAL}|${sec}s|${breakdown.join(";")}`;
+        const token = `MATH-GRADE::${btoa(payload)}`;
+
+        document.getElementById("token-summary-text").innerHTML =
+            `<strong>Student:</strong> ${escapeHtml(first)} ${escapeHtml(last)} &middot; <strong>Score:</strong> ${solvedCount} / ${TOTAL} (${pct}%) &middot; <strong>Completed:</strong> ${completedCount} / ${TOTAL}`;
+        document.getElementById("token-string-box").textContent = token;
+
+        if (completedCount === TOTAL && !state.grandCelebrated) {
+            state.grandCelebrated = true;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+            setTimeout(() => launchWoodlandCelebration(true), 400);
+        }
+    }
+
+    function escapeHtml(s) {
+        const d = document.createElement("div");
+        d.textContent = s;
+        return d.innerHTML;
+    }
+
+    function renderAllMath(el) {
+        if (typeof window.renderMathInElement === "function") {
+            window.renderMathInElement(el || document.body, {
+                delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+                throwOnError: false
+            });
+        }
+    }
+
+    /* =========================================================================
+       5. BUILD UI FOR ALL 32 QUESTIONS (NO HINTS / NO INLINE HELP)
+       ========================================================================= */
+    function buildUI() {
+        const container = document.getElementById("test-container");
+        container.innerHTML = "";
+
+        SECTIONS.forEach((sec) => {
+            const secEl = document.createElement("section");
+            secEl.className = "test-section";
+            secEl.innerHTML = `
+                <div class="section-heading-box">
+                    <span class="section-numeral">${sec.numeral}</span>
+                    <h2 class="section-title">${sec.title}</h2>
+                    <p class="section-directions">${sec.directions}</p>
+                </div>
+            `;
+
+            if (sec.figureHtml) {
+                const fig = document.createElement("div");
+                fig.className = "figure-box";
+                fig.innerHTML = sec.figureHtml;
+                secEl.appendChild(fig);
+            }
+
+            sec.problems.forEach((prob) => {
+                const isDone = Boolean(state.completed[prob.id]);
+                const isSolved = Boolean(state.solved[prob.id]);
+                const isRevealed = Boolean(state.revealed[prob.id]);
+                const savedVal = state.inputs[prob.id] || (prob.type === "multi" ? {} : "");
+
+                const row = document.createElement("article");
+                row.className = "problem-row" + (isDone ? " is-completed" : "") + (isRevealed ? " is-revealed" : "");
+
+                const top = document.createElement("div");
+                top.className = "problem-top";
+                top.innerHTML = `
+                    <div class="problem-prompt">
+                        <span class="problem-num">${prob.num}.</span>
+                        <span class="problem-text">${prob.prompt}</span>
+                    </div>
+                    <div class="status-group">
+                        <span class="status-badge ${isSolved ? "solved" : (isRevealed ? "revealed" : "")}">${isSolved ? "Solved" : (isRevealed ? "Locked" : "")}</span>
+                        <button type="button" class="problem-reset-btn ${isDone || (state.attempts[prob.id] || 0) > 0 ? "visible" : ""}">Reset</button>
+                    </div>
+                `;
+                row.appendChild(top);
+
+                const controls = document.createElement("div");
+                controls.className = "answer-controls";
+
+                const feedback = document.createElement("div");
+                feedback.className = "feedback-msg";
+                if (isSolved) {
+                    feedback.classList.add("correct");
+                    feedback.textContent = "✓ Good job!";
+                } else if (isRevealed) {
+                    feedback.classList.add("revealed");
+                    feedback.textContent = "Maximum attempts reached.";
+                }
+
+                const resetBtn = top.querySelector(".problem-reset-btn");
+
+                let checkBtn = null;
+                let inputEl = null;
+                let multiInputs = {};
+                let radioEls = [];
+
+                if (prob.type === "paper") {
+                    const card = document.createElement("div");
+                    card.className = "paper-card" + (isDone ? " done" : "");
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "tufte-btn";
+                    btn.textContent = isDone ? "✓ Completed on Paper" : "Mark Completed on Paper";
+                    btn.disabled = isDone;
+                    btn.addEventListener("click", () => {
+                        state.completed[prob.id] = true;
+                        state.solved[prob.id] = true;
+                        saveState();
+                        buildUI();
+                        launchWoodlandCelebration(false);
+                    });
+                    card.innerHTML = `<span>${prob.paperLabel}</span>`;
+                    card.appendChild(btn);
+                    controls.appendChild(card);
+                } else if (prob.type === "choice") {
+                    const wrap = document.createElement("div");
+                    wrap.className = "choice-row";
+                    prob.options.forEach((opt) => {
+                        const lbl = document.createElement("label");
+                        lbl.className = "choice-pill";
+                        const rad = document.createElement("input");
+                        rad.type = "radio";
+                        rad.name = "rad-" + prob.id;
+                        rad.value = opt.value;
+                        rad.checked = savedVal === opt.value;
+                        rad.disabled = isSolved || isRevealed;
+                        rad.addEventListener("change", () => {
+                            state.inputs[prob.id] = rad.value;
+                            saveState();
+                        });
+                        lbl.appendChild(rad);
+                        lbl.appendChild(document.createTextNode(opt.label));
+                        wrap.appendChild(lbl);
+                        radioEls.push(rad);
+                    });
+                    controls.appendChild(wrap);
+                    checkBtn = document.createElement("button");
+                    checkBtn.type = "button";
+                    checkBtn.className = "tufte-btn";
+                    checkBtn.textContent = "Check";
+                    checkBtn.disabled = isSolved || isRevealed;
+                    controls.appendChild(checkBtn);
+                } else if (prob.type === "multi") {
+                    const grid = document.createElement("div");
+                    grid.className = "multi-grid";
+                    prob.fields.forEach((f) => {
+                        const sf = document.createElement("div");
+                        sf.className = "sub-field";
+                        const lbl = document.createElement("label");
+                        lbl.textContent = f.label;
+                        const inp = document.createElement("input");
+                        inp.type = "text";
+                        inp.className = "math-input";
+                        inp.value = (savedVal && savedVal[f.id]) || "";
+                        inp.disabled = isSolved || isRevealed;
+                        inp.autocomplete = "off";
+                        inp.addEventListener("input", () => {
+                            if (!state.inputs[prob.id] || typeof state.inputs[prob.id] !== "object") state.inputs[prob.id] = {};
+                            state.inputs[prob.id][f.id] = inp.value;
+                            saveState();
+                        });
+                        inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !checkBtn.disabled) runCheck(); });
+                        sf.appendChild(lbl);
+                        sf.appendChild(inp);
+                        grid.appendChild(sf);
+                        multiInputs[f.id] = inp;
+                    });
+                    controls.appendChild(grid);
+                    checkBtn = document.createElement("button");
+                    checkBtn.type = "button";
+                    checkBtn.className = "tufte-btn";
+                    checkBtn.textContent = "Check";
+                    checkBtn.disabled = isSolved || isRevealed;
+                    controls.appendChild(checkBtn);
+                } else {
+                    inputEl = document.createElement("input");
+                    inputEl.type = "text";
+                    inputEl.className = "math-input";
+                    inputEl.value = typeof savedVal === "string" ? savedVal : "";
+                    inputEl.disabled = isSolved || isRevealed;
+                    inputEl.autocomplete = "off";
+                    inputEl.addEventListener("input", () => {
+                        state.inputs[prob.id] = inputEl.value;
+                        saveState();
+                    });
+                    inputEl.addEventListener("keydown", (e) => { if (e.key === "Enter" && !checkBtn.disabled) runCheck(); });
+                    controls.appendChild(inputEl);
+
+                    checkBtn = document.createElement("button");
+                    checkBtn.type = "button";
+                    checkBtn.className = "tufte-btn";
+                    checkBtn.textContent = "Check";
+                    checkBtn.disabled = isSolved || isRevealed;
+                    controls.appendChild(checkBtn);
+                }
+
+                function runCheck() {
+                    if (state.solved[prob.id] || state.revealed[prob.id]) return;
+                    let ok = false;
+
+                    if (prob.type === "choice") {
+                        const sel = radioEls.find((r) => r.checked);
+                        if (!sel) { feedback.className = "feedback-msg incorrect"; feedback.textContent = "Select an option."; return; }
+                        ok = sel.value === prob.ans;
+                    } else if (prob.type === "multi") {
+                        ok = true;
+                        for (const f of prob.fields) {
+                            const raw = (multiInputs[f.id].value || "").trim();
+                            if (!raw) { feedback.className = "feedback-msg incorrect"; feedback.textContent = "Complete all fields."; return; }
+                            if (f.isText) {
+                                const canon = raw.toLowerCase().replace(/\s+/g, "");
+                                if (!f.accepted.includes(canon)) ok = false;
+                            } else {
+                                const v = evalMath(raw);
+                                if (!Number.isFinite(v)) { feedback.className = "feedback-msg incorrect"; feedback.textContent = "Enter valid numbers or expressions for all fields."; return; }
+                                if (!matchesTarget(v, f.ans, f.tol, f.ansPi)) ok = false;
+                            }
+                        }
+                    } else {
+                        const v = evalMath(inputEl.value);
+                        if (!Number.isFinite(v)) { feedback.className = "feedback-msg incorrect"; feedback.textContent = "Enter a valid number or expression."; return; }
+                        ok = matchesTarget(v, prob.ans, prob.tol, prob.ansPi);
+                    }
+
+                    if (ok) {
+                        state.solved[prob.id] = true;
+                        state.completed[prob.id] = true;
+                        saveState();
+                        buildUI();
+                        launchWoodlandCelebration(false);
+                    } else {
+                        const att = (state.attempts[prob.id] || 0) + 1;
+                        state.attempts[prob.id] = att;
+                        if (att >= MAX_ATTEMPTS) {
+                            state.revealed[prob.id] = true;
+                            state.completed[prob.id] = true;
+                            saveState();
+                            buildUI();
+                        } else {
+                            saveState();
+                            feedback.className = "feedback-msg incorrect";
+                            feedback.textContent = `Try again. (${att} of ${MAX_ATTEMPTS} attempts used)`;
+                            resetBtn.classList.add("visible");
+                        }
+                    }
+                }
+
+                if (checkBtn) checkBtn.addEventListener("click", runCheck);
+
+                resetBtn.addEventListener("click", () => {
+                    delete state.completed[prob.id];
+                    delete state.solved[prob.id];
+                    delete state.revealed[prob.id];
+                    delete state.attempts[prob.id];
+                    delete state.inputs[prob.id];
+                    saveState();
+                    buildUI();
+                });
+
+                row.appendChild(controls);
+                row.appendChild(feedback);
+                secEl.appendChild(row);
+            });
+
+            container.appendChild(secEl);
+        });
+
+        renderAllMath(container);
+        updateSummaryAndToken();
+    }
+
+    /* =========================================================================
+       6. INIT & EVENTS
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+        loadState();
+        resizeConfetti();
+        window.addEventListener("resize", resizeConfetti);
+
+        const firstInp = document.getElementById("student-first-name");
+        const lastInp = document.getElementById("student-last-name");
+        firstInp.value = state.firstName || "";
+        lastInp.value = state.lastName || "";
+        firstInp.addEventListener("input", () => { state.firstName = firstInp.value; saveState(); });
+        lastInp.addEventListener("input", () => { state.lastName = lastInp.value; saveState(); });
+
+        document.getElementById("celebrate-test-btn").addEventListener("click", () => launchWoodlandCelebration(true));
+        document.getElementById("celebrate-bottom-btn").addEventListener("click", () => launchWoodlandCelebration(true));
+
+        document.getElementById("copy-token-btn").addEventListener("click", () => {
+            const text = document.getElementById("token-string-box").textContent;
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            const msg = document.getElementById("copy-confirm-msg");
+            msg.classList.add("show");
+            setTimeout(() => msg.classList.remove("show"), 2200);
+        });
+
+        document.getElementById("reset-all-btn").addEventListener("click", () => {
+            document.getElementById("reset-confirm-inline").style.display = "inline";
+        });
+        document.getElementById("confirm-reset-no").addEventListener("click", () => {
+            document.getElementById("reset-confirm-inline").style.display = "none";
+        });
+        document.getElementById("confirm-reset-yes").addEventListener("click", () => {
+            state = { firstName: state.firstName, lastName: state.lastName, completed: {}, solved: {}, revealed: {}, attempts: {}, inputs: {}, grandCelebrated: false };
+            saveState();
+            document.getElementById("reset-confirm-inline").style.display = "none";
+            buildUI();
+        });
+
+        buildUI();
+        if (typeof window.renderMathInElement === "function") renderAllMath(document.body);
+        else window.addEventListener("load", () => renderAllMath(document.body));
+    });
+})();
+</script>
+</body>
+</html>
