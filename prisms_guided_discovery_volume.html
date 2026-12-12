@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prisms: Guided Discovery &amp; Volume</title>
+  <style>
+    /* =====================================================================
+       SELF-CONTAINED MODERN DESIGN SYSTEM (Zero External CDN Dependencies)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+
+      --indigo-50: #eef2ff;
+      --indigo-100: #e0e7ff;
+      --indigo-200: #c7d2fe;
+      --indigo-600: #4f46e5;
+      --indigo-700: #4338ca;
+      --indigo-950: #1e1b4b;
+
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-200: #a7f3d0;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-900: #064e3b;
+
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-200: #fecdd3;
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --rose-900: #881337;
+
+      /* Third Week of Advent (Gaudete Rose & Purple) */
+      --advent-purple: #6d28d9;
+      --advent-pink: #ec4899;
+      --advent-pink-soft: #fdf2f8;
+      --advent-pink-border: #fbcfe8;
+      --advent-gold: #f59e0b;
+
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --amber-900: #78350f;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 28px 24px 72px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 26px;
+      }
+    }
+
+    .math-font {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1) rotate(-1.5deg); opacity: 0.96; }
+      50% { transform: scaleY(1.1) scaleX(0.93) rotate(1.5deg); opacity: 1; }
+    }
+    .flame-anim {
+      animation: flameFlicker 1.4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.95); }
+      50% { opacity: 0.72; transform: scale(1.08); }
+    }
+    .glow-anim {
+      animation: glowPulse 2.2s ease-in-out infinite;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       PROGRESS DASHBOARD & HEADER
+       ===================================================================== */
+    .progress-bar-card {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+
+    .progress-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .progress-flex {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .score-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--indigo-50);
+      border: 1px solid var(--indigo-200);
+      color: var(--indigo-700);
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .score-badge.mastered {
+      background: var(--advent-pink-soft);
+      border-color: var(--advent-pink-border);
+      color: var(--advent-pink);
+    }
+
+    .bar-track {
+      height: 12px;
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--indigo-600), var(--teal-600));
+      transition: width 0.45s ease, background 0.35s ease;
+    }
+    .bar-fill.advent-pink {
+      background: linear-gradient(90deg, var(--advent-purple), var(--advent-pink), #f472b6);
+    }
+
+    .advent-banner {
+      margin-top: 12px;
+      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
+      border: 1px solid var(--advent-pink-border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #831843;
+      font-size: 0.86rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--indigo-600);
+      margin-bottom: 6px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--indigo-600);
+    }
+
+    h1.hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      h1.hero-title {
+        font-size: 2.3rem;
+      }
+    }
+
+    h2.section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--indigo-100);
+      color: var(--indigo-700);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--bg-subtle);
+    }
+
+    .nav-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover {
+      background: var(--indigo-50);
+      border-color: var(--indigo-200);
+      color: var(--indigo-700);
+    }
+
+    /* =====================================================================
+       BUTTONS & INPUTS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 10px 16px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--indigo-600);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--indigo-700); }
+
+    .btn-pink {
+      background: linear-gradient(90deg, var(--advent-purple), var(--advent-pink));
+      color: #ffffff;
+    }
+    .btn-pink:hover { opacity: 0.94; }
+
+    .btn-emerald {
+      background: var(--emerald-600);
+      color: #ffffff;
+    }
+    .btn-emerald:hover { background: var(--emerald-700); }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--indigo-50);
+      border-color: var(--indigo-200);
+      color: var(--indigo-700);
+    }
+    .btn-outline.active {
+      background: var(--indigo-50);
+      border-color: var(--indigo-600);
+      color: var(--indigo-700);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.16);
+    }
+
+    .btn-full { width: 100%; }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+    }
+    input[type="text"]:focus, input[type="number"]:focus {
+      border-color: var(--indigo-600);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--indigo-600);
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       LAYOUT GRIDS & 3D VIEWER BOXES
+       ===================================================================== */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .split-grid {
+        grid-template-columns: 1.05fr 1fr;
+      }
+    }
+
+    .viewer-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 360px;
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .viewer-shell canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .viewer-shell canvas:active {
+      cursor: grabbing;
+    }
+
+    .viewer-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-light);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    /* Definition Callout */
+    .def-banner {
+      background: linear-gradient(135deg, var(--indigo-50) 0%, var(--teal-50) 100%);
+      border: 1px solid var(--indigo-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+    }
+
+    .def-banner-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--indigo-700);
+      margin-bottom: 4px;
+    }
+
+    .def-banner-text {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--indigo-950);
+      font-weight: 600;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .rules-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .rule-pill {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .rule-pill strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--indigo-700);
+      margin-bottom: 3px;
+    }
+
+    .rule-pill span {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .shape-selector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    /* Practice Cards */
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover {
+      border-color: var(--indigo-200);
+      background: var(--indigo-50);
+    }
+    .choice-btn.selected {
+      border-color: var(--indigo-600);
+      background: var(--indigo-50);
+      color: var(--indigo-950);
+    }
+
+    .yes-no-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .reason-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .q-dot {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .q-dot.current {
+      border-color: var(--indigo-600);
+      background: var(--indigo-50);
+      color: var(--indigo-700);
+    }
+    .q-dot.solved {
+      border-color: var(--emerald-500);
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+    }
+
+    /* Feedback Boxes */
+    .feedback-box {
+      margin-top: 14px;
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+    }
+    .feedback-success {
+      background: var(--emerald-50);
+      border-color: var(--emerald-200);
+      color: var(--emerald-900);
+    }
+    .feedback-hint {
+      background: var(--amber-50);
+      border-color: var(--amber-200);
+      color: var(--amber-900);
+    }
+    .feedback-error {
+      background: var(--rose-50);
+      border-color: var(--rose-200);
+      color: var(--rose-900);
+    }
+
+    /* Volume Formula Cards */
+    .slider-group {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .formula-readout {
+      background: var(--indigo-950);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    .formula-highlight {
+      color: #5eead4;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .gen-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-top: 14px;
+    }
+
+    table.styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+    table.styled-table th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      padding: 10px 12px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+    }
+    table.styled-table td {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       SUBMISSION CARD & TOKEN DECODER
+       ===================================================================== */
+    #submissionCard {
+      border: 2px solid var(--advent-pink-border);
+    }
+
+    .stat-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-badge {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .token-box {
+      margin-top: 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--advent-pink-border);
+      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 60%, #fffbeb 100%);
+      padding: 16px;
+    }
+
+    #gradeTokenOutput {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--advent-pink-border);
+      background: #ffffff;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-main);
+      resize: none;
+      word-break: break-all;
+      outline: none;
+      margin-top: 10px;
+    }
+
+    details.decoder-box {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+    details.decoder-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    pre.decoded-raw {
+      background: #0f172a;
+      color: #f9a8d4;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 6px 0 12px;
+    }
+
+    .form-frame-wrap {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-page);
+    }
+
+    /* =====================================================================
+       THIRD WEEK OF ADVENT CELEBRATION MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid var(--advent-pink-border);
+      border-radius: 24px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28);
+      max-width: 490px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .modal-advent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #6d28d9, #7c3aed, #ec4899, #f472b6, #f59e0b);
+    }
+
+    .wreath-wrap {
+      width: 250px;
+      height: 195px;
+      margin: 6px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas" class="hidden"></canvas>
+
+  <div class="container">
+
+    <!-- =================================================================== -->
+    <!-- STICKY PROGRESS BAR (8 Correct Unlocks Advent Celebration & Token)  -->
+    <!-- =================================================================== -->
+    <section id="progressBarCard" class="progress-bar-card">
+      <div class="progress-flex">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div id="scoreBadge" class="score-badge math-font"><span id="solvedCountEl">0</span></div>
+          <div>
+            <div style="font-family:var(--font-serif); font-weight:700; font-size:1.05rem;">Discovery &amp; Mastery Progress</div>
+            <div style="font-size:0.77rem; color:var(--text-light);">Solve 8 practice challenges (Identifying Prisms + Prism Volume) to unlock your Grade Token.</div>
+          </div>
+        </div>
+
+        <div style="flex:1; max-width:360px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">
+            <span id="progressStatusLabel">Mastery Goal</span>
+            <span id="progressFractionLabel" class="math-font">0 / 8</span>
+          </div>
+          <div class="bar-track">
+            <div id="masteryBarFill" class="bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlocked Third Week of Advent Banner -->
+      <div id="adventBanner" class="advent-banner hidden">
+        <div>
+          <strong>&#128367;&#65039; Third Week of Advent &mdash; Everyone loves the pink candle!</strong>
+          <span> Mastery achieved! Your Grade Token for Dr. Swick is unlocked below.</span>
+        </div>
+        <button id="jumpToSubmitBtn" type="button" class="btn btn-pink" style="padding:7px 13px; font-size:0.78rem;">Claim Grade Token &darr;</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HERO HEADER                                                         -->
+    <!-- =================================================================== -->
+    <header class="card">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Geometry Guided Discovery</div>
+      <h1 class="hero-title">Discovering Prisms &amp; Prism Volume</h1>
+      <p style="margin:8px 0 0; color:var(--text-muted); font-size:0.95rem; max-width:780px;">
+        Explore 3D shapes interactively to master what makes a prism unique, practice spotting prisms of every shape, and discover why <strong>V = B &middot; h</strong> works for every prism.
+      </p>
+
+      <div class="nav-pills">
+        <a href="#sec-define" class="nav-pill">1. What is a Prism?</a>
+        <a href="#sec-identify" class="nav-pill">2. Identify Prisms Practice</a>
+        <a href="#sec-volume-discover" class="nav-pill">3. Volume Discovery &amp; Formulas</a>
+        <a href="#sec-volume-practice" class="nav-pill">4. Volume Practice</a>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: GUIDED DISCOVERY — DEFINING PRISMS                       -->
+    <!-- =================================================================== -->
+    <section id="sec-define" class="card">
+      <h2 class="section-title"><span class="step-num">1</span> What Makes a Shape a Prism?</h2>
+
+      <div class="def-banner">
+        <div class="def-banner-title">Core Definition</div>
+        <p class="def-banner-text">
+          A <strong>prism</strong> is a 3D geometric shape with <strong>two matching (congruent), parallel polygon bases</strong> connected by <strong>flat parallelogram or rectangle sides</strong>.
+        </p>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-pill">
+          <strong>1. Two Matching Bases</strong>
+          <span>Both bases are the exact same polygon and the exact same size (congruent).</span>
+        </div>
+        <div class="rule-pill">
+          <strong>2. Parallel Bases</strong>
+          <span>The two bases face each other in parallel planes and never intersect.</span>
+        </div>
+        <div class="rule-pill">
+          <strong>3. Flat Parallelogram Sides</strong>
+          <span>Right prisms have rectangle sides; slanted (oblique) prisms have parallelogram sides.</span>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--text-light); margin-bottom:8px;">
+            Explore Different Prisms in 3D:
+          </div>
+          <div class="shape-selector-row" id="explorerBtns">
+            <button type="button" class="btn btn-outline active" data-shape="triangular">Triangular Prism</button>
+            <button type="button" class="btn btn-outline" data-shape="rectangular">Rectangular Prism</button>
+            <button type="button" class="btn btn-outline" data-shape="pentagonal">Pentagonal Prism</button>
+            <button type="button" class="btn btn-outline" data-shape="hexagonal">Hexagonal Prism</button>
+            <button type="button" class="btn btn-outline" data-shape="oblique">Oblique (Slanted) Prism</button>
+          </div>
+
+          <div id="explorerInfoBox" style="background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md); padding:15px;">
+            <div id="explorerShapeName" style="font-weight:800; font-size:1.05rem; color:var(--indigo-950); margin-bottom:4px;">Triangular Prism</div>
+            <p id="explorerShapeDesc" style="margin:0 0 10px; font-size:0.86rem; color:var(--text-muted);">
+              Named after its two matching, parallel <strong>triangle bases</strong>. Three flat rectangular sides connect the corresponding edges of the two triangles.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:0.78rem; font-weight:700;">
+              <span id="explorerBaseTag" style="background:var(--teal-100); color:var(--teal-700); padding:4px 10px; border-radius:999px;">Bases: 2 Congruent Triangles</span>
+              <span id="explorerSideTag" style="background:var(--indigo-100); color:var(--indigo-700); padding:4px 10px; border-radius:999px;">Lateral Sides: 3 Rectangles</span>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+              <input id="highlightBasesToggle" type="checkbox" checked style="width:16px; height:16px; accent-color:var(--teal-600);" />
+              <span>Highlight the 2 Matching Parallel Bases</span>
+            </label>
+            <span style="font-size:0.75rem; color:var(--teal-700); font-weight:700;">Teal = Matching Bases</span>
+          </div>
+        </div>
+
+        <div class="viewer-shell">
+          <canvas id="explorerCanvas"></canvas>
+          <div class="viewer-hint">Drag to rotate 3D prism</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: PRACTICE — IDENTIFYING PRISMS (6 INTERACTIVE SHAPES)     -->
+    <!-- =================================================================== -->
+    <section id="sec-identify" class="card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <h2 class="section-title"><span class="step-num">2</span> Practice: Is It a Prism?</h2>
+        <span id="idProgressTag" style="font-size:0.78rem; font-weight:800; color:var(--indigo-700); background:var(--indigo-50); padding:5px 12px; border-radius:999px;">0 / 6 Identified</span>
+      </div>
+      <p style="margin:0 0 14px; font-size:0.88rem; color:var(--text-muted);">
+        Rotate each 3D solid to inspect its bases and sides. Check for <strong>two matching, parallel polygon bases</strong> connected by flat parallelogram or rectangle sides.
+      </p>
+
+      <div id="idQuestionDots" class="q-dots"></div>
+
+      <div class="split-grid">
+        <div>
+          <div class="viewer-shell">
+            <canvas id="idCanvas"></canvas>
+            <div class="viewer-hint">Drag to inspect all sides</div>
+          </div>
+          <div style="margin-top:8px; text-align:center; font-size:0.82rem; font-weight:700; color:var(--text-muted);">
+            Challenge <span id="idCurrentNum">1</span> of 6: <span id="idShapePromptLabel" style="color:var(--indigo-700);">Inspect this 3D solid</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--text-light); margin-bottom:6px;">
+            Step A: Is this 3D shape a prism?
+          </div>
+          <div class="yes-no-grid">
+            <button type="button" id="idYesBtn" class="choice-btn" style="text-align:center;">&#10003; Yes, it is a Prism</button>
+            <button type="button" id="idNoBtn" class="choice-btn" style="text-align:center;">&#10007; No, not a Prism</button>
+          </div>
+
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--text-light); margin-bottom:6px;">
+            Step B: Choose the best reason why
+          </div>
+          <div class="reason-stack" id="idReasonStack">
+            <button type="button" class="choice-btn" data-reason="prism_ok">It has two matching, parallel polygon bases connected by flat rectangular or parallelogram sides.</button>
+            <button type="button" class="choice-btn" data-reason="one_base">It only has one base and its sides meet at a single point (apex).</button>
+            <button type="button" class="choice-btn" data-reason="curved">It has circular bases and curved surfaces instead of polygons and flat sides.</button>
+            <button type="button" class="choice-btn" data-reason="not_matching">Its two parallel bases are different sizes (not congruent/matching).</button>
+          </div>
+
+          <div style="display:flex; gap:10px;">
+            <button type="button" id="checkIdBtn" class="btn btn-primary btn-full">Check Answer</button>
+            <button type="button" id="nextIdBtn" class="btn btn-emerald btn-full hidden">Next Shape &rarr;</button>
+          </div>
+
+          <div id="idFeedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: GUIDED DISCOVERY — VOLUME OF PRISMS & GENERALIZED RULE   -->
+    <!-- =================================================================== -->
+    <section id="sec-volume-discover" class="card">
+      <h2 class="section-title"><span class="step-num">3</span> Discovering Prism Volume</h2>
+      <p style="margin:6px 0 18px; font-size:0.9rem; color:var(--text-muted);">
+        Volume measures how much 3D space fits inside a prism. Think of volume as finding the <strong>area of one matching base (B)</strong> and stacking identical layers up to the <strong>height (h)</strong>.
+      </p>
+
+      <!-- Part A: Rectangular Prism Volume -->
+      <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:18px; margin-bottom:20px; background:var(--bg-page);">
+        <h3 style="margin:0 0 6px; font-family:var(--font-serif); font-size:1.2rem; color:var(--indigo-950);">A. Volume of a Rectangular Prism</h3>
+        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--text-muted);">
+          The bottom rectangle has area <strong>B = l &times; w</strong> (one layer of cubes). Stacking <strong>h</strong> identical layers gives <strong>V = l &times; w &times; h = B &times; h</strong>.
+        </p>
+
+        <div class="split-grid">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label-row"><span>Length (l)</span><span id="rectLVal" class="math-font" style="color:var(--indigo-700);">5 units</span></div>
+              <input id="rectLSlider" type="range" min="2" max="8" value="5" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row"><span>Width (w)</span><span id="rectWVal" class="math-font" style="color:var(--indigo-700);">3 units</span></div>
+              <input id="rectWSlider" type="range" min="2" max="7" value="3" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row"><span>Height (h) &mdash; number of layers</span><span id="rectHVal" class="math-font" style="color:var(--teal-700);">4 units</span></div>
+              <input id="rectHSlider" type="range" min="1" max="7" value="4" />
+            </div>
+
+            <div class="formula-readout math-font">
+              <div>Base Area: <strong>B = l &times; w = <span id="rectBCalc">5 &times; 3 = 15</span> sq units</strong></div>
+              <div style="margin-top:4px;">Volume: <span class="formula-highlight">V = B &times; h = <span id="rectVCalc">15 &times; 4 = 60</span> cubic units</span></div>
+            </div>
+          </div>
+
+          <div class="viewer-shell">
+            <canvas id="rectVolCanvas"></canvas>
+            <div class="viewer-hint">Drag to rotate &bull; Teal = Base Layer (B)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Triangular Prism Volume -->
+      <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:18px; margin-bottom:20px; background:var(--bg-page);">
+        <h3 style="margin:0 0 6px; font-family:var(--font-serif); font-size:1.2rem; color:var(--indigo-950);">B. Volume of a Triangular Prism</h3>
+        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--text-muted);">
+          Slice a rectangular prism diagonally from corner to corner and you get <strong>two congruent triangular prisms</strong>! That&rsquo;s why the triangular base has area <strong>B = &frac12; &times; b &times; h<sub>tri</sub></strong>, and the volume is <strong>V = (&frac12; &times; b &times; h<sub>tri</sub>) &times; H = B &times; H</strong>.
+        </p>
+
+        <div class="split-grid">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label-row"><span>Triangle Base (b)</span><span id="triBVal" class="math-font" style="color:var(--indigo-700);">6 units</span></div>
+              <input id="triBSlider" type="range" min="2" max="10" step="2" value="6" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row"><span>Triangle Height (h<sub>tri</sub>)</span><span id="triHTriVal" class="math-font" style="color:var(--indigo-700);">4 units</span></div>
+              <input id="triHTriSlider" type="range" min="2" max="8" value="4" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row"><span>Prism Length / Height (H)</span><span id="triHPrismVal" class="math-font" style="color:var(--teal-700);">5 units</span></div>
+              <input id="triHPrismSlider" type="range" min="2" max="9" value="5" />
+            </div>
+
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.83rem; font-weight:700; margin:8px 0; cursor:pointer;">
+              <input id="showHalfBoxToggle" type="checkbox" checked style="width:16px; height:16px; accent-color:var(--indigo-600);" />
+              <span>Show ghosted rectangular prism (2 &times; triangular prism)</span>
+            </label>
+
+            <div class="formula-readout math-font">
+              <div>Triangle Base Area: <strong>B = &frac12; &times; b &times; h<sub>tri</sub> = <span id="triBCalc">&frac12;(6)(4) = 12</span> sq units</strong></div>
+              <div style="margin-top:4px;">Volume: <span class="formula-highlight">V = B &times; H = <span id="triVCalc">12 &times; 5 = 60</span> cubic units</span></div>
+            </div>
+          </div>
+
+          <div class="viewer-shell">
+            <canvas id="triVolCanvas"></canvas>
+            <div class="viewer-hint">Drag to rotate &bull; Notice it is exactly &frac12; of the box</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part C: Generalized Prism Volume Formula -->
+      <div style="background:linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%); border:2px solid var(--indigo-200); border-radius:var(--radius-md); padding:20px;">
+        <div class="def-banner-title">The Big Idea &mdash; Generalized Prism Volume Formula</div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+          <div style="max-width:660px;">
+            <h3 style="margin:0 0 6px; font-family:var(--font-serif); font-size:1.35rem; color:var(--indigo-950);">
+              For <em>EVERY</em> Prism: <span class="math-font" style="color:var(--indigo-700);">V = B &middot; h</span>
+            </h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+              Because every prism has two <strong>matching, parallel bases</strong>, every cross-section slice parallel to the base has the exact same area <strong>B</strong>. Multiply the base area <strong>B</strong> by the perpendicular distance <strong>h</strong> between the two parallel bases!
+            </p>
+          </div>
+          <div style="background:var(--indigo-950); color:#ffffff; padding:12px 22px; border-radius:var(--radius-md); text-align:center;">
+            <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:#a5b4fc; font-weight:800;">Universal Formula</div>
+            <div class="math-font" style="font-size:1.75rem; font-weight:800; color:#5eead4;">V = B &middot; h</div>
+          </div>
+        </div>
+
+        <div class="gen-table-wrap" style="background:#ffffff;">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Prism Type</th>
+                <th>Matching Parallel Base Shape</th>
+                <th>Base Area Formula (B)</th>
+                <th>Volume Formula (V = B &middot; h)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rectangular Prism</strong></td>
+                <td>Rectangle</td>
+                <td class="math-font">B = l &middot; w</td>
+                <td class="math-font"><strong>V = l &middot; w &middot; h</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Triangular Prism</strong></td>
+                <td>Triangle</td>
+                <td class="math-font">B = &frac12; &middot; b &middot; h<sub>tri</sub></td>
+                <td class="math-font"><strong>V = (&frac12; &middot; b &middot; h<sub>tri</sub>) &middot; H</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Any Polygon Prism</strong><br /><span style="font-size:0.75rem; color:var(--text-light);">(Pentagonal, Hexagonal, Oblique, etc.)</span></td>
+                <td>Any Congruent Polygon</td>
+                <td class="math-font">B = Area of Base Polygon</td>
+                <td class="math-font"><strong>V = B &middot; h</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: VOLUME PRACTICE (4 GUIDED PROBLEMS)                      -->
+    <!-- =================================================================== -->
+    <section id="sec-volume-practice" class="card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <h2 class="section-title"><span class="step-num">4</span> Practice: Calculate Prism Volume</h2>
+        <span id="volProgressTag" style="font-size:0.78rem; font-weight:800; color:var(--teal-700); background:var(--teal-50); padding:5px 12px; border-radius:999px;">0 / 4 Solved</span>
+      </div>
+
+      <div id="volQuestionDots" class="q-dots"></div>
+
+      <div class="split-grid">
+        <div>
+          <div class="viewer-shell">
+            <canvas id="volPracCanvas"></canvas>
+            <div class="viewer-hint">Drag to rotate 3D prism</div>
+          </div>
+        </div>
+
+        <div>
+          <div id="volProblemTitle" style="font-family:var(--font-serif); font-size:1.15rem; font-weight:700; color:var(--indigo-950); margin-bottom:6px;">
+            Problem 1: Rectangular Prism
+          </div>
+          <p id="volProblemPrompt" style="margin:0 0 14px; font-size:0.9rem; color:var(--text-muted);"></p>
+
+          <div id="volGivenBox" style="background:var(--indigo-50); border:1px solid var(--indigo-200); border-radius:var(--radius-md); padding:12px 14px; margin-bottom:14px; font-size:0.86rem; font-weight:700; color:var(--indigo-950);"></div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+            <div id="volBaseInputWrap">
+              <label for="volBaseInput" style="display:block; font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Base Area (B) in sq units</label>
+              <input id="volBaseInput" type="number" step="any" placeholder="e.g., 24" />
+            </div>
+            <div>
+              <label for="volTotalInput" style="display:block; font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Volume (V) in cubic units</label>
+              <input id="volTotalInput" type="number" step="any" placeholder="e.g., 120" />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px;">
+            <button type="button" id="checkVolBtn" class="btn btn-primary btn-full">Check Volume</button>
+            <button type="button" id="nextVolBtn" class="btn btn-emerald btn-full hidden">Next Problem &rarr;</button>
+          </div>
+
+          <div id="volFeedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: SUBMIT TO DR. SWICK (Unlocked at 8+ Correct Solutions)   -->
+    <!-- =================================================================== -->
+    <section id="submissionCard" class="card hidden">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--bg-subtle);">
+        <div>
+          <div class="eyebrow" style="color:var(--advent-pink);"><span class="eyebrow-dot" style="background:var(--advent-pink);"></span> Third Week of Advent Mastery</div>
+          <h2 style="margin:0; font-family:var(--font-serif); font-size:1.6rem;">Submit to Dr. Swick</h2>
+          <p style="margin:4px 0 0; font-size:0.86rem; color:var(--text-muted);">
+            <strong>Step 1:</strong> Enter your name &rarr; <strong>Step 2:</strong> Copy your Grade Token &rarr; <strong>Step 3:</strong> Paste it into Dr. Swick&rsquo;s form below and submit.
+          </p>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSc0W7fmAdq4aqdj7EnpHUwUtPaEytTZEi2zrik5QBsSMHIIvw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="text-decoration:none;">
+          Open Form in New Tab &#8599;
+        </a>
+      </div>
+
+      <div style="margin-top:16px; max-width:420px;">
+        <label for="studentNameInput" style="display:block; font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:4px;">Student Name (Attached to Token)</label>
+        <input id="studentNameInput" type="text" placeholder="Last, First (e.g., Smith, Alex)" />
+      </div>
+
+      <div class="stat-badges">
+        <div class="stat-badge">Status: <strong style="color:var(--advent-pink);">&#128367;&#65039; Pink Candle Mastery</strong></div>
+        <div class="stat-badge math-font">Solved / Attempted: <strong id="statScoreValue">0 / 0</strong></div>
+        <div class="stat-badge math-font">Time Elapsed: <strong id="statTimeValue">0m 00s</strong></div>
+      </div>
+
+      <div class="token-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="display:inline-block; padding:4px 10px; border-radius:999px; background:linear-gradient(90deg,var(--advent-purple),var(--advent-pink)); color:#ffffff; font-size:0.72rem; font-weight:800; text-transform:uppercase;">Prisms Grade Token</span>
+            <span style="font-size:0.78rem; font-weight:700; color:#831843;">Everyone loves the pink candle!</span>
+          </div>
+          <button id="copyTokenBtn" type="button" class="btn btn-pink" style="padding:7px 14px; font-size:0.78rem;">Copy Token</button>
+        </div>
+        <textarea id="gradeTokenOutput" readonly rows="3"></textarea>
+
+        <details class="decoder-box">
+          <summary>Verify / Decode Token (Preview)</summary>
+          <div style="margin-top:10px;">
+            <div style="font-size:0.68rem; font-weight:800; text-transform:uppercase; color:var(--text-light);">Raw Decoded Payload (via atob)</div>
+            <pre id="decodedRawPayload" class="decoded-raw"></pre>
+            <div class="gen-table-wrap">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th>Q#</th>
+                    <th>Status</th>
+                    <th>Attempts</th>
+                    <th>Topic / Answer</th>
+                  </tr>
+                </thead>
+                <tbody id="decBreakdownBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-top:20px;">
+        <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-light); margin-bottom:6px;">Dr. Swick&rsquo;s Submission Form</div>
+        <div class="form-frame-wrap">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSc0W7fmAdq4aqdj7EnpHUwUtPaEytTZEi2zrik5QBsSMHIIvw/viewform?embedded=true"
+            width="100%"
+            height="720"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            title="Dr. Swick Prisms Discovery Submission Form"
+            style="display:block; width:100%;"
+          >Loading&hellip;</iframe>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- THIRD WEEK OF ADVENT CELEBRATION MODAL ("Everyone loves the pink candle!") -->
+  <!-- ===================================================================== -->
+  <div id="adventModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-advent-bar"></div>
+
+      <!-- Custom Illustrated Third Week of Advent Wreath SVG -->
+      <div class="wreath-wrap">
+        <svg viewBox="0 0 280 210" style="width:100%; height:100%;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Third Week of Advent Wreath with Glowing Pink Candle">
+          <!-- Warm Pink Glow Behind the Gaudete Candle -->
+          <circle cx="172" cy="52" r="40" fill="#FBCFE8" class="glow-anim" style="transform-origin:172px 52px;" />
+
+          <!-- Evergreen Wreath Ring -->
+          <ellipse cx="140" cy="158" rx="108" ry="30" fill="#065F46" />
+          <ellipse cx="140" cy="155" rx="96" ry="23" fill="#047857" />
+          <ellipse cx="140" cy="154" rx="68" ry="13" fill="#ECFDF5" opacity="0.22" />
+
+          <!-- Pine Sprigs & Holly Berries -->
+          <circle cx="52" cy="160" r="4" fill="#E11D48" />
+          <circle cx="60" cy="165" r="3.5" fill="#F43F5E" />
+          <circle cx="136" cy="176" r="4" fill="#E11D48" />
+          <circle cx="145" cy="178" r="3.5" fill="#F43F5E" />
+          <circle cx="222" cy="161" r="4" fill="#E11D48" />
+          <circle cx="215" cy="167" r="3.5" fill="#F43F5E" />
+
+          <!-- Candle 1: Purple (Week 1 - Lit) -->
+          <rect x="64" y="88" width="24" height="66" rx="5" fill="#7C3AED" stroke="#5B21B6" stroke-width="1.5" />
+          <ellipse cx="76" cy="88" rx="12" ry="3.5" fill="#A78BFA" />
+          <line x1="76" y1="88" x2="76" y2="80" stroke="#1E293B" stroke-width="2" />
+          <g class="flame-anim" style="transform-origin:76px 76px;">
+            <path d="M76 58 C82 68 83 76 76 80 C69 76 70 68 76 58 Z" fill="#F59E0B" />
+            <path d="M76 66 C79 71 79.5 76 76 78.5 C72.5 76 73 71 76 66 Z" fill="#FEF08A" />
+          </g>
+
+          <!-- Candle 2: Purple (Week 2 - Lit) -->
+          <rect x="110" y="76" width="24" height="78" rx="5" fill="#6D28D9" stroke="#4C1D95" stroke-width="1.5" />
+          <ellipse cx="122" cy="76" rx="12" ry="3.5" fill="#8B5CF6" />
+          <line x1="122" y1="76" x2="122" y2="68" stroke="#1E293B" stroke-width="2" />
+          <g class="flame-anim" style="animation-delay:0.25s; transform-origin:122px 64px;">
+            <path d="M122 46 C128 56 129 64 122 68 C115 64 116 56 122 46 Z" fill="#F59E0B" />
+            <path d="M122 54 C125 59 125.5 64 122 66.5 C118.5 64 119 59 122 54 Z" fill="#FEF08A" />
+          </g>
+
+          <!-- Candle 3: PINK / ROSE (Week 3 - Gaudete Sunday - Tall & Brightly Lit!) -->
+          <rect x="158" y="62" width="28" height="94" rx="6" fill="#EC4899" stroke="#BE185D" stroke-width="1.8" />
+          <ellipse cx="172" cy="62" rx="14" ry="4" fill="#F9A8D4" />
+          <line x1="172" y1="62" x2="172" y2="52" stroke="#1E293B" stroke-width="2.2" />
+          <g class="flame-anim" style="animation-delay:0.1s; transform-origin:172px 48px;">
+            <path d="M172 24 C181 38 182 48 172 53 C162 48 163 38 172 24 Z" fill="#F59E0B" />
+            <path d="M172 34 C176.5 42 177 48 172 51 C167 48 167.5 42 172 34 Z" fill="#FEF9C3" />
+          </g>
+
+          <!-- Candle 4: Purple (Week 4 - Unlit) -->
+          <rect x="206" y="92" width="24" height="62" rx="5" fill="#7C3AED" stroke="#5B21B6" stroke-width="1.5" opacity="0.88" />
+          <ellipse cx="218" cy="92" rx="12" ry="3.5" fill="#A78BFA" />
+          <line x1="218" y1="92" x2="218" y2="85" stroke="#334155" stroke-width="2" />
+
+          <!-- Sparkles around the Pink Candle -->
+          <path d="M142 30 L144 35 L149 37 L144 39 L142 44 L140 39 L135 37 L140 35 Z" fill="#EC4899" />
+          <path d="M204 28 L206 33 L211 35 L206 37 L204 42 L202 37 L197 35 L202 33 Z" fill="#F59E0B" />
+        </svg>
+      </div>
+
+      <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:#fce7f3; color:#9d174d; font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em;">
+        Third Week of Advent Celebration
+      </span>
+      <h2 style="margin:8px 0 8px; font-family:var(--font-serif); font-size:1.85rem; color:var(--text-main);">
+        Everyone loves the pink candle!
+      </h2>
+      <p style="margin:0 0 18px; font-size:0.9rem; color:var(--text-muted);">
+        Joyful job! You mastered identifying prisms and calculating prism volume using <strong>V = B &middot; h</strong>. Your Grade Token is ready to send to Dr. Swick.
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button id="modalClaimTokenBtn" type="button" class="btn btn-pink btn-full">&#128367;&#65039; Claim Grade Token &amp; Submit</button>
+        <button id="modalKeepExploringBtn" type="button" class="btn btn-outline btn-full">Keep Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC (Interactive 3D Polyhedra Engine + Discovery Flow)  -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      const MASTERY_GOAL = 8;
+      const $ = (id) => document.getElementById(id);
+
+      // =====================================================================
+      // 1. LIGHTWEIGHT SELF-CONTAINED 3D POLYHEDRON & SOLID RENDERER
+      //    Supports drag-to-rotate, lighting, base highlighting, and ghost boxes
+      // =====================================================================
+      function createRegularPrismMesh(sides, r, h, skewX = 0) {
+        const verts = [];
+        const faces = [];
+        const halfH = h / 2;
+        const angleOffset = sides === 4 ? Math.PI / 4 : -Math.PI / 2;
+
+        // Bottom ring (0 .. sides-1) and Top ring (sides .. 2*sides-1)
+        for (let i = 0; i < sides; i++) {
+          const a = angleOffset + (i * 2 * Math.PI) / sides;
+          verts.push([r * Math.cos(a) - skewX / 2, -halfH, r * Math.sin(a)]);
+        }
+        for (let i = 0; i < sides; i++) {
+          const a = angleOffset + (i * 2 * Math.PI) / sides;
+          verts.push([r * Math.cos(a) + skewX / 2, halfH, r * Math.sin(a)]);
+        }
+
+        const bottomIdx = [];
+        const topIdx = [];
+        for (let i = 0; i < sides; i++) {
+          bottomIdx.push(sides - 1 - i);
+          topIdx.push(sides + i);
+        }
+        faces.push({ idx: bottomIdx, kind: 'base' });
+        faces.push({ idx: topIdx, kind: 'base' });
+
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          faces.push({ idx: [i, next, sides + next, sides + i], kind: 'lateral' });
+        }
+        return { verts, faces };
+      }
+
+      function createBoxMesh(l, w, h, showLayers = false) {
+        const scale = 2.6 / Math.max(l, w, h, 4);
+        const hx = (l * scale) / 2;
+        const hz = (w * scale) / 2;
+        const hy = (h * scale) / 2;
+
+        const verts = [
+          [-hx, -hy, -hz], [hx, -hy, -hz], [hx, -hy, hz], [-hx, -hy, hz],
+          [-hx, hy, -hz],  [hx, hy, -hz],  [hx, hy, hz],  [-hx, hy, hz],
+        ];
+        const faces = [
+          { idx: [3, 2, 1, 0], kind: 'base' },
+          { idx: [4, 5, 6, 7], kind: 'base' },
+          { idx: [0, 1, 5, 4], kind: 'lateral' },
+          { idx: [1, 2, 6, 5], kind: 'lateral' },
+          { idx: [2, 3, 7, 6], kind: 'lateral' },
+          { idx: [3, 0, 4, 7], kind: 'lateral' },
+        ];
+
+        const extraLines = [];
+        if (showLayers && h > 1) {
+          for (let layer = 1; layer < h; layer++) {
+            const y = -hy + (layer / h) * (2 * hy);
+            extraLines.push([[-hx, y, -hz], [hx, y, -hz]]);
+            extraLines.push([[hx, y, -hz], [hx, y, hz]]);
+            extraLines.push([[hx, y, hz], [-hx, y, hz]]);
+            extraLines.push([[-hx, y, hz], [-hx, y, -hz]]);
+          }
+        }
+        return { verts, faces, extraLines };
+      }
+
+      function createTriPrismMesh(b, hTri, len, showGhostBox = false) {
+        const scale = 2.6 / Math.max(b, hTri, len, 5);
+        const hx = (b * scale) / 2;
+        const hy = (hTri * scale) / 2;
+        const hz = (len * scale) / 2;
+
+        // Right-triangular prism so it cleanly forms half of the bounding box
+        const verts = [
+          [-hx, -hy, -hz], [hx, -hy, -hz], [-hx, hy, -hz], // Front triangle (z = -hz)
+          [-hx, -hy, hz],  [hx, -hy, hz],  [-hx, hy, hz],  // Back triangle (z = +hz)
+        ];
+        const faces = [
+          { idx: [0, 1, 2], kind: 'base' },
+          { idx: [3, 5, 4], kind: 'base' },
+          { idx: [0, 3, 4, 1], kind: 'lateral' },
+          { idx: [1, 4, 5, 2], kind: 'lateral' },
+          { idx: [2, 5, 3, 0], kind: 'lateral' },
+        ];
+
+        const ghostLines = [];
+        if (showGhostBox) {
+          // Outline the matching second half of the rectangular prism
+          const pA = [hx, hy, -hz];
+          const pB = [hx, hy, hz];
+          ghostLines.push([[hx, -hy, -hz], pA]);
+          ghostLines.push([[-hx, hy, -hz], pA]);
+          ghostLines.push([[hx, -hy, hz], pB]);
+          ghostLines.push([[-hx, hy, hz], pB]);
+          ghostLines.push([pA, pB]);
+        }
+        return { verts, faces, ghostLines };
+      }
+
+      function createPyramidMesh(sides, r, h) {
+        const verts = [];
+        const faces = [];
+        const halfH = h / 2;
+        const angleOffset = Math.PI / 4;
+        for (let i = 0; i < sides; i++) {
+          const a = angleOffset + (i * 2 * Math.PI) / sides;
+          verts.push([r * Math.cos(a), -halfH, r * Math.sin(a)]);
+        }
+        verts.push([0, halfH, 0]); // Apex
+        const apex = sides;
+
+        const baseIdx = [];
+        for (let i = sides - 1; i >= 0; i--) baseIdx.push(i);
+        faces.push({ idx: baseIdx, kind: 'base' });
+
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          faces.push({ idx: [i, next, apex], kind: 'lateral' });
+        }
+        return { verts, faces };
+      }
+
+      function createFrustumMesh(sides, rBottom, rTop, h) {
+        const verts = [];
+        const faces = [];
+        const halfH = h / 2;
+        const angleOffset = Math.PI / 4;
+        for (let i = 0; i < sides; i++) {
+          const a = angleOffset + (i * 2 * Math.PI) / sides;
+          verts.push([rBottom * Math.cos(a), -halfH, rBottom * Math.sin(a)]);
+        }
+        for (let i = 0; i < sides; i++) {
+          const a = angleOffset + (i * 2 * Math.PI) / sides;
+          verts.push([rTop * Math.cos(a), halfH, rTop * Math.sin(a)]);
+        }
+        const bIdx = [];
+        const tIdx = [];
+        for (let i = 0; i < sides; i++) {
+          bIdx.push(sides - 1 - i);
+          tIdx.push(sides + i);
+        }
+        faces.push({ idx: bIdx, kind: 'base' });
+        faces.push({ idx: tIdx, kind: 'base' });
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          faces.push({ idx: [i, next, sides + next, sides + i], kind: 'lateral' });
+        }
+        return { verts, faces };
+      }
+
+      function createCylinderMesh(r, h) {
+        const segs = 24;
+        const mesh = createRegularPrismMesh(segs, r, h, 0);
+        mesh.isCurved = true;
+        return mesh;
+      }
+
+      function createInteractive3DViewer(canvasEl, initialRx = 0.42, initialRy = -0.58) {
+        const ctx = canvasEl.getContext('2d');
+        const viewer = {
+          rx: initialRx,
+          ry: initialRy,
+          mesh: null,
+          highlightBases: true,
+          dragging: false,
+          lastX: 0,
+          lastY: 0,
+          labels: [],
+        };
+
+        function project(pt, w, h) {
+          const cosY = Math.cos(viewer.ry), sinY = Math.sin(viewer.ry);
+          const cosX = Math.cos(viewer.rx), sinX = Math.sin(viewer.rx);
+
+          const x1 = pt[0] * cosY - pt[2] * sinY;
+          const z1 = pt[0] * sinY + pt[2] * cosY;
+          const y2 = pt[1] * cosX - z1 * sinX;
+          const z2 = pt[1] * sinX + z1 * cosX;
+
+          const fov = Math.min(w, h) * 0.92;
+          const dist = 5.4;
+          const factor = fov / (dist - z2);
+          return {
+            sx: w / 2 + x1 * factor,
+            sy: h / 2 - y2 * factor,
+            z: z2,
+            v3: [x1, y2, z2],
+          };
+        }
+
+        function draw() {
+          const rect = canvasEl.getBoundingClientRect();
+          const w = Math.max(220, Math.floor(rect.width));
+          const h = Math.max(180, Math.floor(rect.height));
+          const dpr = window.devicePixelRatio || 1;
+          if (canvasEl.width !== w * dpr || canvasEl.height !== h * dpr) {
+            canvasEl.width = w * dpr;
+            canvasEl.height = h * dpr;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          if (!viewer.mesh) return;
+          const { verts, faces, extraLines, ghostLines, isCurved } = viewer.mesh;
+          const projected = verts.map((v) => project(v, w, h));
+
+          // Painter's algorithm depth sort
+          const lightDir = [0.45, 0.72, 0.52];
+          const sortedFaces = faces
+            .map((f) => {
+              const pts = f.idx.map((i) => projected[i]);
+              const avgZ = pts.reduce((acc, p) => acc + p.z, 0) / pts.length;
+              // Compute face normal in rotated space for shading
+              const a = pts[0].v3, b = pts[1].v3, c = pts[2].v3;
+              const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+              const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+              let nx = u[1] * v[2] - u[2] * v[1];
+              let ny = u[2] * v[0] - u[0] * v[2];
+              let nz = u[0] * v[1] - u[1] * v[0];
+              const len = Math.hypot(nx, ny, nz) || 1;
+              nx /= len; ny /= len; nz /= len;
+              const dot = Math.abs(nx * lightDir[0] + ny * lightDir[1] + nz * lightDir[2]);
+              return { f, pts, avgZ, shade: 0.52 + 0.48 * dot };
+            })
+            .sort((a, b) => a.avgZ - b.avgZ);
+
+          // Draw ghost box lines behind/around if any
+          if (ghostLines && ghostLines.length) {
+            ctx.save();
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([5, 5]);
+            for (const seg of ghostLines) {
+              const p1 = project(seg[0], w, h);
+              const p2 = project(seg[1], w, h);
+              ctx.beginPath();
+              ctx.moveTo(p1.sx, p1.sy);
+              ctx.lineTo(p2.sx, p2.sy);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          for (const item of sortedFaces) {
+            const { f, pts, shade } = item;
+            ctx.beginPath();
+            ctx.moveTo(pts[0].sx, pts[0].sy);
+            for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+            ctx.closePath();
+
+            if (f.kind === 'base' && viewer.highlightBases) {
+              const r = Math.round(20 * shade + 18);
+              const g = Math.round(170 * shade + 20);
+              const b = Math.round(158 * shade + 20);
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.88)`;
+              ctx.strokeStyle = '#0f766e';
+              ctx.lineWidth = isCurved ? 1.1 : 2.1;
+            } else {
+              const r = Math.round(99 * shade + 65);
+              const g = Math.round(108 * shade + 72);
+              const b = Math.round(230 * shade + 18);
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.78)`;
+              ctx.strokeStyle = isCurved ? 'rgba(67, 56, 202, 0.22)' : '#312e81';
+              ctx.lineWidth = isCurved ? 0.8 : 1.7;
+            }
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          // Optional layer slice lines (for Rectangular Prism volume)
+          if (extraLines && extraLines.length) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.lineWidth = 1.3;
+            for (const seg of extraLines) {
+              const p1 = project(seg[0], w, h);
+              const p2 = project(seg[1], w, h);
+              ctx.beginPath();
+              ctx.moveTo(p1.sx, p1.sy);
+              ctx.lineTo(p2.sx, p2.sy);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+
+        // Pointer drag rotation
+        canvasEl.addEventListener('pointerdown', (e) => {
+          viewer.dragging = true;
+          viewer.lastX = e.clientX;
+          viewer.lastY = e.clientY;
+          if (canvasEl.setPointerCapture) {
+            try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+        canvasEl.addEventListener('pointermove', (e) => {
+          if (!viewer.dragging) return;
+          const dx = e.clientX - viewer.lastX;
+          const dy = e.clientY - viewer.lastY;
+          viewer.lastX = e.clientX;
+          viewer.lastY = e.clientY;
+          viewer.ry += dx * 0.011;
+          viewer.rx = Math.max(-1.35, Math.min(1.35, viewer.rx + dy * 0.011));
+          draw();
+        });
+        const stopDrag = () => { viewer.dragging = false; };
+        canvasEl.addEventListener('pointerup', stopDrag);
+        canvasEl.addEventListener('pointercancel', stopDrag);
+
+        viewer.draw = draw;
+        return viewer;
+      }
+
+      // =====================================================================
+      // 2. SECTION 1: PRISM EXPLORER
+      // =====================================================================
+      const EXPLORER_SHAPES = {
+        triangular: {
+          name: 'Triangular Prism',
+          desc: 'Named after its two matching, parallel triangle bases. Three flat rectangular sides connect the corresponding edges.',
+          baseTag: 'Bases: 2 Congruent Triangles',
+          sideTag: 'Lateral Sides: 3 Rectangles',
+          mesh: () => createRegularPrismMesh(3, 1.25, 1.85, 0),
+        },
+        rectangular: {
+          name: 'Rectangular Prism',
+          desc: 'Has two matching, parallel rectangular bases connected by four flat rectangular sides (just like a cereal box!).',
+          baseTag: 'Bases: 2 Congruent Rectangles',
+          sideTag: 'Lateral Sides: 4 Rectangles',
+          mesh: () => createBoxMesh(5, 3, 4, false),
+        },
+        pentagonal: {
+          name: 'Pentagonal Prism',
+          desc: 'Has two matching, parallel 5-sided pentagon bases connected by five flat rectangular sides.',
+          baseTag: 'Bases: 2 Congruent Pentagons',
+          sideTag: 'Lateral Sides: 5 Rectangles',
+          mesh: () => createRegularPrismMesh(5, 1.15, 1.8, 0),
+        },
+        hexagonal: {
+          name: 'Hexagonal Prism',
+          desc: 'Has two matching, parallel 6-sided hexagon bases connected by six flat rectangular sides (like an unsharpened pencil!).',
+          baseTag: 'Bases: 2 Congruent Hexagons',
+          sideTag: 'Lateral Sides: 6 Rectangles',
+          mesh: () => createRegularPrismMesh(6, 1.15, 1.85, 0),
+        },
+        oblique: {
+          name: 'Oblique (Slanted) Prism',
+          desc: 'Still a prism! Even when slanted, it has two matching, parallel polygon bases connected by flat parallelogram sides.',
+          baseTag: 'Bases: 2 Matching Parallel Squares',
+          sideTag: 'Lateral Sides: 4 Parallelograms',
+          mesh: () => createRegularPrismMesh(4, 1.15, 1.85, 1.05),
+        },
+      };
+
+      const explorerViewer = createInteractive3DViewer($('explorerCanvas'), 0.42, -0.52);
+
+      function loadExplorerShape(key) {
+        const info = EXPLORER_SHAPES[key];
+        $('explorerShapeName').textContent = info.name;
+        $('explorerShapeDesc').textContent = info.desc;
+        $('explorerBaseTag').textContent = info.baseTag;
+        $('explorerSideTag').textContent = info.sideTag;
+        explorerViewer.mesh = info.mesh();
+        explorerViewer.highlightBases = $('highlightBasesToggle').checked;
+        explorerViewer.draw();
+
+        document.querySelectorAll('#explorerBtns button').forEach((b) => {
+          b.classList.toggle('active', b.dataset.shape === key);
+        });
+      }
+
+      document.querySelectorAll('#explorerBtns button').forEach((btn) => {
+        btn.addEventListener('click', () => loadExplorerShape(btn.dataset.shape));
+      });
+      $('highlightBasesToggle').addEventListener('change', (e) => {
+        explorerViewer.highlightBases = e.target.checked;
+        explorerViewer.draw();
+      });
+
+      // =====================================================================
+      // 3. PROGRESS, SESSION LOG, ADVENT CELEBRATION & DECODABLE TOKEN
+      // =====================================================================
+      const sessionState = {
+        startTime: Date.now(),
+        studentName: '',
+        adventCelebrated: false,
+        items: {}, // key -> { id, label, status, attempts }
+      };
+
+      function getOrCreateLogItem(key, id, label) {
+        if (!sessionState.items[key]) {
+          sessionState.items[key] = { id, label, status: 'InProgress', attempts: 0 };
+        }
+        return sessionState.items[key];
+      }
+
+      function recordAttempt(key, id, label, isCorrect) {
+        const item = getOrCreateLogItem(key, id, label);
+        item.attempts += 1;
+        if (isCorrect) {
+          item.status = 'Solved';
+        }
+        updateMasteryProgress();
+      }
+
+      function getSolvedCount() {
+        return Object.values(sessionState.items).filter((it) => it.status === 'Solved').length;
+      }
+
+      function getAttemptedCount() {
+        return Object.values(sessionState.items).filter((it) => it.attempts > 0).length;
+      }
+
+      function formatDuration(ms) {
+        const sec = Math.max(1, Math.floor(ms / 1000));
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${m}m ${String(s).padStart(2, '0')}s`;
+      }
+
+      function sanitizeAscii(str, fallback) {
+        const clean = (str || '').replace(/[|;:]/g, ' ').replace(/[^\x20-\x7E]/g, '').replace(/\s+/g, ' ').trim();
+        return clean || fallback;
+      }
+
+      function buildGradeToken() {
+        const solved = getSolvedCount();
+        const attempted = Math.max(solved, getAttemptedCount());
+        const title = 'Prisms Guided Discovery - Advent Pink Candle';
+        const student = sanitizeAscii(sessionState.studentName, 'Unnamed Student');
+        const duration = formatDuration(Date.now() - sessionState.startTime);
+        const breakdown = Object.values(sessionState.items)
+          .filter((it) => it.attempts > 0)
+          .map((it) => `${it.id}:${it.status}:${it.attempts}:${it.label}`)
+          .join(';');
+        const payload = `${title}|${student}|${solved}/${attempted}|${duration}|${breakdown}`;
+        return `MATH-GRADE::${btoa(payload)}`;
+      }
+
+      function updateSubmissionCard() {
+        if (getSolvedCount() < MASTERY_GOAL) return;
+        $('submissionCard').classList.remove('hidden');
+
+        const token = buildGradeToken();
+        $('gradeTokenOutput').value = token;
+
+        const solved = getSolvedCount();
+        const attempted = Math.max(solved, getAttemptedCount());
+        $('statScoreValue').textContent = `${solved} / ${attempted}`;
+        $('statTimeValue').textContent = formatDuration(Date.now() - sessionState.startTime);
+
+        try {
+          const decoded = atob(token.split('MATH-GRADE::')[1] || '');
+          $('decodedRawPayload').textContent = decoded;
+          const parts = decoded.split('|');
+          const entries = parts[4] ? parts[4].split(';').filter(Boolean) : [];
+          $('decBreakdownBody').innerHTML = entries.map((entry) => {
+            const [qId, status, attempts, ...rest] = entry.split(':');
+            const color = status === 'Solved' ? '#047857' : '#b45309';
+            return `<tr>
+              <td class="math-font" style="font-weight:700;">${qId}</td>
+              <td style="font-weight:700; color:${color};">${status}</td>
+              <td class="math-font">${attempts}</td>
+              <td class="math-font">${rest.join(':')}</td>
+            </tr>`;
+          }).join('');
+        } catch (_) {
+          $('decodedRawPayload').textContent = 'Decode preview unavailable.';
+        }
+      }
+
+      function updateMasteryProgress() {
+        const solved = getSolvedCount();
+        $('solvedCountEl').textContent = String(solved);
+        $('progressFractionLabel').textContent = `${Math.min(solved, MASTERY_GOAL)} / ${MASTERY_GOAL}`;
+        $('masteryBarFill').style.width = `${Math.min(100, (solved / MASTERY_GOAL) * 100)}%`;
+
+        if (solved >= MASTERY_GOAL) {
+          $('masteryBarFill').classList.add('advent-pink');
+          $('scoreBadge').classList.add('mastered');
+          $('progressStatusLabel').textContent = 'Pink Candle Mastery Achieved!';
+          $('adventBanner').classList.remove('hidden');
+          updateSubmissionCard();
+
+          if (!sessionState.adventCelebrated) {
+            sessionState.adventCelebrated = true;
+            $('adventModal').classList.remove('hidden');
+            launchAdventConfetti();
+          }
+        }
+      }
+
+      function triggerShake(el) {
+        if (!el) return;
+        el.classList.remove('animate-shake');
+        void el.offsetWidth;
+        el.classList.add('animate-shake');
+      }
+
+      // =====================================================================
+      // 4. THIRD WEEK OF ADVENT CONFETTI (Pink, Rose, Purple & Gold!)
+      // =====================================================================
+      const confettiCanvas = $('confettiCanvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiParticles = [];
+      let confettiAnimId = null;
+
+      function launchAdventConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+        confettiCanvas.classList.remove('hidden');
+
+        const colors = ['#EC4899', '#F472B6', '#FBCFE8', '#7C3AED', '#A78BFA', '#F59E0B', '#FEF08A'];
+        confettiParticles = [];
+        for (let i = 0; i < 150; i++) {
+          confettiParticles.push({
+            x: Math.random() * confettiCanvas.width,
+            y: -20 - Math.random() * 220,
+            w: 6 + Math.random() * 6,
+            h: 8 + Math.random() * 8,
+            vx: (Math.random() - 0.5) * 4.2,
+            vy: 2.4 + Math.random() * 4.2,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            opacity: 1,
+          });
+        }
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let alive = 0;
+        for (const p of confettiParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.055;
+          p.rot += p.vRot;
+          if (p.y > confettiCanvas.height - 60) p.opacity -= 0.03;
+          if (p.opacity > 0 && p.y < confettiCanvas.height + 30) {
+            alive++;
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.opacity);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rot);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            confettiCtx.restore();
+          }
+        }
+        if (alive > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiCanvas.classList.add('hidden');
+          confettiAnimId = null;
+        }
+      }
+
+      // =====================================================================
+      // 5. SECTION 2: PRISM IDENTIFICATION PRACTICE (6 SHAPES)
+      // =====================================================================
+      const ID_QUESTIONS = [
+        {
+          id: 'ID1',
+          ascii: 'TriangularPrism',
+          name: 'Triangular Prism',
+          isPrism: true,
+          reason: 'prism_ok',
+          mesh: () => createRegularPrismMesh(3, 1.25, 1.8, 0),
+          successMsg: 'Correct! This Triangular Prism has two matching, parallel triangle bases connected by 3 flat rectangular sides.',
+        },
+        {
+          id: 'ID2',
+          ascii: 'SquarePyramid',
+          name: 'Square Pyramid',
+          isPrism: false,
+          reason: 'one_base',
+          mesh: () => createPyramidMesh(4, 1.3, 1.9),
+          successMsg: 'Correct! A Square Pyramid is NOT a prism because it only has one base and its triangular faces meet at a single point (apex).',
+        },
+        {
+          id: 'ID3',
+          ascii: 'ObliquePrism',
+          name: 'Oblique Square Prism',
+          isPrism: true,
+          reason: 'prism_ok',
+          mesh: () => createRegularPrismMesh(4, 1.1, 1.85, 1.05),
+          successMsg: 'Correct! Even though it is slanted, it still has two matching, parallel square bases connected by flat parallelogram sides.',
+        },
+        {
+          id: 'ID4',
+          ascii: 'Cylinder',
+          name: 'Cylinder',
+          isPrism: false,
+          reason: 'curved',
+          mesh: () => createCylinderMesh(1.05, 1.85),
+          successMsg: 'Correct! A Cylinder is NOT a prism because its bases are circles (not polygons) and its lateral surface is curved.',
+        },
+        {
+          id: 'ID5',
+          ascii: 'HexagonalPrism',
+          name: 'Hexagonal Prism',
+          isPrism: true,
+          reason: 'prism_ok',
+          mesh: () => createRegularPrismMesh(6, 1.15, 1.8, 0),
+          successMsg: 'Correct! This Hexagonal Prism has two matching, parallel hexagon bases connected by 6 flat rectangular sides.',
+        },
+        {
+          id: 'ID6',
+          ascii: 'TruncatedPyramid',
+          name: 'Truncated Pyramid (Frustum)',
+          isPrism: false,
+          reason: 'not_matching',
+          mesh: () => createFrustumMesh(4, 1.38, 0.68, 1.7),
+          successMsg: 'Correct! Even though the two square bases are parallel, they are NOT the same size (not matching/congruent), so it is not a prism.',
+        },
+      ];
+
+      let idIndex = 0;
+      let idChoiceYesNo = null;
+      let idChoiceReason = null;
+      const idSolvedSet = new Set();
+      const idViewer = createInteractive3DViewer($('idCanvas'), 0.44, -0.55);
+
+      function renderIdDots() {
+        $('idQuestionDots').innerHTML = ID_QUESTIONS.map((q, idx) => {
+          const cls = [
+            'q-dot',
+            idx === idIndex ? 'current' : '',
+            idSolvedSet.has(idx) ? 'solved' : '',
+          ].filter(Boolean).join(' ');
+          return `<button type="button" class="${cls}" data-idx="${idx}">Shape ${idx + 1}${idSolvedSet.has(idx) ? ' ✓' : ''}</button>`;
+        }).join('');
+
+        $('idQuestionDots').querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => loadIdQuestion(parseInt(btn.dataset.idx, 10)));
+        });
+        $('idProgressTag').textContent = `${idSolvedSet.size} / ${ID_QUESTIONS.length} Identified`;
+      }
+
+      function loadIdQuestion(idx) {
+        idIndex = idx;
+        idChoiceYesNo = null;
+        idChoiceReason = null;
+
+        const q = ID_QUESTIONS[idx];
+        $('idCurrentNum').textContent = String(idx + 1);
+        $('idShapePromptLabel').textContent = idSolvedSet.has(idx) ? q.name : 'Inspect this 3D solid';
+
+        $('idYesBtn').classList.remove('selected');
+        $('idNoBtn').classList.remove('selected');
+        document.querySelectorAll('#idReasonStack button').forEach((b) => b.classList.remove('selected'));
+        $('idFeedback').classList.add('hidden');
+        $('nextIdBtn').classList.toggle('hidden', !idSolvedSet.has(idx) || idx === ID_QUESTIONS.length - 1);
+
+        idViewer.mesh = q.mesh();
+        idViewer.highlightBases = true;
+        idViewer.draw();
+        renderIdDots();
+      }
+
+      $('idYesBtn').addEventListener('click', () => {
+        idChoiceYesNo = true;
+        $('idYesBtn').classList.add('selected');
+        $('idNoBtn').classList.remove('selected');
+      });
+      $('idNoBtn').addEventListener('click', () => {
+        idChoiceYesNo = false;
+        $('idNoBtn').classList.add('selected');
+        $('idYesBtn').classList.remove('selected');
+      });
+      document.querySelectorAll('#idReasonStack button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          idChoiceReason = btn.dataset.reason;
+          document.querySelectorAll('#idReasonStack button').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+
+      $('checkIdBtn').addEventListener('click', () => {
+        const q = ID_QUESTIONS[idIndex];
+        const fb = $('idFeedback');
+
+        if (idChoiceYesNo === null || !idChoiceReason) {
+          fb.className = 'feedback-box feedback-hint';
+          fb.innerHTML = '<strong>Complete both steps:</strong> Choose Yes/No in Step A and select a reason in Step B.';
+          triggerShake(fb);
+          return;
+        }
+
+        const isCorrect = idChoiceYesNo === q.isPrism && idChoiceReason === q.reason;
+        recordAttempt(`id_${q.id}`, q.id, q.ascii, isCorrect);
+
+        if (isCorrect) {
+          idSolvedSet.add(idIndex);
+          $('idShapePromptLabel').textContent = q.name;
+          fb.className = 'feedback-box feedback-success';
+          fb.innerHTML = `<strong>&#10003; ${q.successMsg}</strong>`;
+          if (idIndex < ID_QUESTIONS.length - 1) {
+            $('nextIdBtn').classList.remove('hidden');
+          }
+          renderIdDots();
+        } else {
+          triggerShake($('progressBarCard'));
+          triggerShake(fb);
+          let hint = '';
+          if (idChoiceYesNo !== q.isPrism) {
+            hint = q.isPrism
+              ? 'Look closely at the teal highlighted faces: are they two <strong>matching, parallel polygons</strong> connected by flat sides?'
+              : 'Remember: a prism MUST have <strong>two matching, parallel polygon bases</strong> AND <strong>flat parallelogram/rectangle sides</strong>. Rotate the solid to check!';
+          } else {
+            hint = 'Your Yes/No choice is right, but re-check the exact geometric reason in Step B.';
+          }
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<strong>Not quite yet (no progress added):</strong> ${hint}`;
+        }
+      });
+
+      $('nextIdBtn').addEventListener('click', () => {
+        if (idIndex < ID_QUESTIONS.length - 1) loadIdQuestion(idIndex + 1);
+      });
+
+      // =====================================================================
+      // 6. SECTION 3: INTERACTIVE VOLUME DISCOVERY SLIDERS
+      // =====================================================================
+      const rectVolViewer = createInteractive3DViewer($('rectVolCanvas'), 0.42, -0.58);
+      const triVolViewer = createInteractive3DViewer($('triVolCanvas'), 0.38, -0.62);
+
+      function updateRectDiscovery() {
+        const l = parseInt($('rectLSlider').value, 10);
+        const w = parseInt($('rectWSlider').value, 10);
+        const h = parseInt($('rectHSlider').value, 10);
+        const B = l * w;
+        const V = B * h;
+
+        $('rectLVal').textContent = `${l} units`;
+        $('rectWVal').textContent = `${w} units`;
+        $('rectHVal').textContent = `${h} units`;
+        $('rectBCalc').textContent = `${l} × ${w} = ${B}`;
+        $('rectVCalc').textContent = `${B} × ${h} = ${V}`;
+
+        rectVolViewer.mesh = createBoxMesh(l, w, h, true);
+        rectVolViewer.highlightBases = true;
+        rectVolViewer.draw();
+      }
+
+      function updateTriDiscovery() {
+        const b = parseInt($('triBSlider').value, 10);
+        const hTri = parseInt($('triHTriSlider').value, 10);
+        const H = parseInt($('triHPrismSlider').value, 10);
+        const B = 0.5 * b * hTri;
+        const V = B * H;
+
+        $('triBVal').textContent = `${b} units`;
+        $('triHTriVal').textContent = `${hTri} units`;
+        $('triHPrismVal').textContent = `${H} units`;
+        $('triBCalc').textContent = `½(${b})(${hTri}) = ${B}`;
+        $('triVCalc').textContent = `${B} × ${H} = ${V}`;
+
+        triVolViewer.mesh = createTriPrismMesh(b, hTri, H, $('showHalfBoxToggle').checked);
+        triVolViewer.highlightBases = true;
+        triVolViewer.draw();
+      }
+
+      ['rectLSlider', 'rectWSlider', 'rectHSlider'].forEach((id) => {
+        $(id).addEventListener('input', updateRectDiscovery);
+      });
+      ['triBSlider', 'triHTriSlider', 'triHPrismSlider'].forEach((id) => {
+        $(id).addEventListener('input', updateTriDiscovery);
+      });
+      $('showHalfBoxToggle').addEventListener('change', updateTriDiscovery);
+
+      // =====================================================================
+      // 7. SECTION 4: VOLUME PRACTICE (4 GUIDED PROBLEMS)
+      // =====================================================================
+      const VOL_QUESTIONS = [
+        {
+          id: 'V1',
+          ascii: 'RectPrism_V=120',
+          title: 'Problem 1: Rectangular Prism',
+          prompt: 'Find the area of the rectangular base (B) and then calculate the total volume (V = B · h).',
+          givenHTML: 'Length l = 6 units &nbsp;|&nbsp; Width w = 4 units &nbsp;|&nbsp; Height h = 5 units',
+          askBase: true,
+          expectedB: 24,
+          expectedV: 120,
+          hintB: 'For a rectangular base, B = l × w = 6 × 4.',
+          hintV: 'Multiply the Base Area B by the height h = 5: V = B × h.',
+          mesh: () => createBoxMesh(6, 4, 5, true),
+        },
+        {
+          id: 'V2',
+          ascii: 'TriPrism_V=140',
+          title: 'Problem 2: Triangular Prism',
+          prompt: 'First find the area of the triangular base (B = ½ · b · h_tri), then multiply by the prism height (H).',
+          givenHTML: 'Triangle Base b = 8 units &nbsp;|&nbsp; Triangle Height h<sub>tri</sub> = 5 units &nbsp;|&nbsp; Prism Length H = 7 units',
+          askBase: true,
+          expectedB: 20,
+          expectedV: 140,
+          hintB: 'Remember a triangle is HALF a rectangle: B = ½ × 8 × 5.',
+          hintV: 'Multiply the triangle base area B by the prism length H = 7.',
+          mesh: () => createTriPrismMesh(8, 5, 7, false),
+        },
+        {
+          id: 'V3',
+          ascii: 'PentPrism_V=198',
+          title: 'Problem 3: Generalized Formula (Pentagonal Prism)',
+          prompt: 'Use the universal prism formula V = B · h to find the volume of this pentagonal prism.',
+          givenHTML: 'Pentagon Base Area B = 33 sq units &nbsp;|&nbsp; Prism Height h = 6 units',
+          askBase: false,
+          expectedB: 33,
+          expectedV: 198,
+          hintB: 'Base Area B is already given as 33 sq units.',
+          hintV: 'For ANY prism, V = B × h = 33 × 6.',
+          mesh: () => createRegularPrismMesh(5, 1.18, 1.8, 0),
+        },
+        {
+          id: 'V4',
+          ascii: 'HexPrism_V=315',
+          title: 'Problem 4: Generalized Formula (Hexagonal Prism)',
+          prompt: 'Apply V = B · h to find the volume of this hexagonal prism.',
+          givenHTML: 'Hexagon Base Area B = 45 sq units &nbsp;|&nbsp; Prism Height h = 7 units',
+          askBase: false,
+          expectedB: 45,
+          expectedV: 315,
+          hintB: 'Base Area B is already given as 45 sq units.',
+          hintV: 'Multiply the given Base Area B = 45 by the height h = 7.',
+          mesh: () => createRegularPrismMesh(6, 1.18, 1.85, 0),
+        },
+      ];
+
+      let volIndex = 0;
+      const volSolvedSet = new Set();
+      const volPracViewer = createInteractive3DViewer($('volPracCanvas'), 0.42, -0.55);
+
+      function renderVolDots() {
+        $('volQuestionDots').innerHTML = VOL_QUESTIONS.map((q, idx) => {
+          const cls = [
+            'q-dot',
+            idx === volIndex ? 'current' : '',
+            volSolvedSet.has(idx) ? 'solved' : '',
+          ].filter(Boolean).join(' ');
+          return `<button type="button" class="${cls}" data-idx="${idx}">Problem ${idx + 1}${volSolvedSet.has(idx) ? ' ✓' : ''}</button>`;
+        }).join('');
+
+        $('volQuestionDots').querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => loadVolQuestion(parseInt(btn.dataset.idx, 10)));
+        });
+        $('volProgressTag').textContent = `${volSolvedSet.size} / ${VOL_QUESTIONS.length} Solved`;
+      }
+
+      function loadVolQuestion(idx) {
+        volIndex = idx;
+        const q = VOL_QUESTIONS[idx];
+        $('volProblemTitle').textContent = q.title;
+        $('volProblemPrompt').textContent = q.prompt;
+        $('volGivenBox').innerHTML = q.givenHTML;
+
+        $('volBaseInputWrap').classList.toggle('hidden', !q.askBase);
+        $('volBaseInput').value = q.askBase ? '' : String(q.expectedB);
+        $('volTotalInput').value = '';
+        $('volFeedback').classList.add('hidden');
+        $('nextVolBtn').classList.toggle('hidden', !volSolvedSet.has(idx) || idx === VOL_QUESTIONS.length - 1);
+
+        volPracViewer.mesh = q.mesh();
+        volPracViewer.highlightBases = true;
+        volPracViewer.draw();
+        renderVolDots();
+      }
+
+      $('checkVolBtn').addEventListener('click', () => {
+        const q = VOL_QUESTIONS[volIndex];
+        const fb = $('volFeedback');
+        const userB = q.askBase ? parseFloat($('volBaseInput').value) : q.expectedB;
+        const userV = parseFloat($('volTotalInput').value);
+
+        if ((q.askBase && Number.isNaN(userB)) || Number.isNaN(userV)) {
+          fb.className = 'feedback-box feedback-hint';
+          fb.innerHTML = '<strong>Enter numbers:</strong> Please fill in all required answer boxes before checking.';
+          triggerShake(fb);
+          return;
+        }
+
+        const bOk = Math.abs(userB - q.expectedB) < 0.01;
+        const vOk = Math.abs(userV - q.expectedV) < 0.01;
+        const isCorrect = bOk && vOk;
+
+        recordAttempt(`vol_${q.id}`, q.id, q.ascii, isCorrect);
+
+        if (isCorrect) {
+          volSolvedSet.add(volIndex);
+          fb.className = 'feedback-box feedback-success';
+          fb.innerHTML = `<strong>&#10003; Spot on!</strong> Base Area B = <strong>${q.expectedB}</strong> sq units and Volume V = <strong>${q.expectedV}</strong> cubic units.`;
+          if (volIndex < VOL_QUESTIONS.length - 1) {
+            $('nextVolBtn').classList.remove('hidden');
+          }
+          renderVolDots();
+        } else {
+          triggerShake($('progressBarCard'));
+          triggerShake(fb);
+          const hints = [];
+          if (!bOk) hints.push(`<li><strong>Base Area (B):</strong> ${q.hintB}</li>`);
+          if (!vOk) hints.push(`<li><strong>Volume (V):</strong> ${q.hintV}</li>`);
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<strong>No progress added &mdash; try again!</strong><ul style="margin:6px 0 0; padding-left:18px;">${hints.join('')}</ul>`;
+        }
+      });
+
+      $('nextVolBtn').addEventListener('click', () => {
+        if (volIndex < VOL_QUESTIONS.length - 1) loadVolQuestion(volIndex + 1);
+      });
+
+      // =====================================================================
+      // 8. SUBMISSION & MODAL CONTROLS
+      // =====================================================================
+      $('studentNameInput').addEventListener('input', () => {
+        sessionState.studentName = $('studentNameInput').value;
+        updateSubmissionCard();
+      });
+
+      $('copyTokenBtn').addEventListener('click', () => {
+        updateSubmissionCard();
+        const out = $('gradeTokenOutput');
+        out.focus();
+        out.select();
+        try {
+          document.execCommand('copy');
+          $('copyTokenBtn').textContent = 'Copied!';
+          setTimeout(() => { $('copyTokenBtn').textContent = 'Copy Token'; }, 2000);
+        } catch (_) {
+          $('copyTokenBtn').textContent = 'Select & Copy';
+        }
+      });
+
+      $('jumpToSubmitBtn').addEventListener('click', () => {
+        $('submissionCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      $('modalClaimTokenBtn').addEventListener('click', () => {
+        $('adventModal').classList.add('hidden');
+        $('submissionCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      $('modalKeepExploringBtn').addEventListener('click', () => {
+        $('adventModal').classList.add('hidden');
+      });
+
+      // =====================================================================
+      // 9. INITIALIZE ALL 3D VIEWERS & RESIZE HANDLERS
+      // =====================================================================
+      loadExplorerShape('triangular');
+      loadIdQuestion(0);
+      updateRectDiscovery();
+      updateTriDiscovery();
+      loadVolQuestion(0);
+
+      window.addEventListener('resize', () => {
+        explorerViewer.draw();
+        idViewer.draw();
+        rectVolViewer.draw();
+        triVolViewer.draw();
+        volPracViewer.draw();
+      });
+    });
+  </script>
+</body>
+</html>
