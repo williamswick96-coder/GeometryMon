@@ -198,9 +198,9 @@
       flex-shrink: 0;
     }
     .score-badge.mastered {
-      background: var(--advent-pink-soft);
-      border-color: var(--advent-pink-border);
-      color: var(--advent-pink);
+      background: var(--advent--soft);
+      border-color: var(--advent--border);
+      color: var(--advent-);
     }
 
     .bar-track {
@@ -219,14 +219,14 @@
       background: linear-gradient(90deg, var(--indigo-600), var(--teal-600));
       transition: width 0.45s ease, background 0.35s ease;
     }
-    .bar-fill.advent-pink {
-      background: linear-gradient(90deg, var(--advent-purple), var(--advent-pink), #f472b6);
+    .bar-fill.advent- {
+      background: linear-gradient(90deg, var(--advent-purple), var(--advent-), #f472b6);
     }
 
     .advent-banner {
       margin-top: 12px;
       background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
-      border: 1px solid var(--advent-pink-border);
+      border: 1px solid var(--advent--border);
       border-radius: var(--radius-md);
       padding: 10px 14px;
       display: flex;
@@ -346,11 +346,11 @@
     }
     .btn-primary:hover { background: var(--indigo-700); }
 
-    .btn-pink {
-      background: linear-gradient(90deg, var(--advent-purple), var(--advent-pink));
+    .btn- {
+      background: linear-gradient(90deg, var(--advent-purple), var(--advent-));
       color: #ffffff;
     }
-    .btn-pink:hover { opacity: 0.94; }
+    .btn-:hover { opacity: 0.94; }
 
     .btn-emerald {
       background: var(--emerald-600);
@@ -683,7 +683,7 @@
        SUBMISSION CARD & TOKEN DECODER
        ===================================================================== */
     #submissionCard {
-      border: 2px solid var(--advent-pink-border);
+      border: 2px solid var(--advent--border);
     }
 
     .stat-badges {
@@ -706,7 +706,7 @@
     .token-box {
       margin-top: 16px;
       border-radius: var(--radius-md);
-      border: 2px solid var(--advent-pink-border);
+      border: 2px solid var(--advent--border);
       background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 60%, #fffbeb 100%);
       padding: 16px;
     }
@@ -714,7 +714,7 @@
     #gradeTokenOutput {
       width: 100%;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--advent-pink-border);
+      border: 1px solid var(--advent--border);
       background: #ffffff;
       padding: 10px;
       font-family: var(--font-mono);
@@ -778,7 +778,7 @@
     .modal-card {
       position: relative;
       background: #ffffff;
-      border: 2px solid var(--advent-pink-border);
+      border: 2px solid var(--advent--border);
       border-radius: 24px;
       box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28);
       max-width: 490px;
@@ -841,8 +841,8 @@
       <!-- Unlocked Third Week of Advent Banner -->
       <div id="adventBanner" class="advent-banner hidden">
         <div>
-          <strong>&#128367;&#65039; Third Week of Advent &mdash; Everyone loves the pink candle!</strong>
-          <span> Mastery achieved! Your Grade Token for Dr. Swick is unlocked below.</span>
+          <strong>&#128367;&#65039; Third Week of Advent, the Candle of Joy (Shepherd's Candle) &mdash; Everyone loves the pink candle!</strong>
+          <span> Congratulations! Your Grade Token for Dr. Swick is unlocked below.</span>
         </div>
         <button id="jumpToSubmitBtn" type="button" class="btn btn-pink" style="padding:7px 13px; font-size:0.78rem;">Claim Grade Token &darr;</button>
       </div>
